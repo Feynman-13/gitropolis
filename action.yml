@@ -35,6 +35,10 @@ inputs:
     description: Only include commits on or after this date; omit for full history.
     required: false
     default: ''
+  exclude:
+    description: "Comma-separated glob patterns to skip, e.g. dist/**,node_modules/**"
+    required: false
+    default: ''
 
 outputs:
   report:
@@ -63,7 +67,15 @@ runs:
         poster="${{ inputs.poster }}"
         stats_json="${{ inputs.json }}"
         since="${{ inputs.since }}"
+        exclude="${{ inputs.exclude }}"
 
+        if [ -n "$exclude" ]; then
+          IFS=',' read -r -a patterns <<< "$exclude"
+          for pattern in "${patterns[@]}"; do
+            trimmed="$(echo "$pattern" | xargs)"
+            [ -n "$trimmed" ] && args+=("--exclude" "$trimmed")
+          done
+        fi
         if [ -n "$poster" ]; then
           args+=("--poster" "$poster")
         fi

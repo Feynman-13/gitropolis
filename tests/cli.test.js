@@ -62,6 +62,12 @@ test('CLI reports usage errors with exit code 1', () => {
   assert.throws(() => parseArgs(['--max-buildings', '0']), UsageError);
 });
 
+test('CLI --exclude accepts repeated and comma-separated globs', () => {
+  const parsed = parseArgs(['.', '--exclude', 'dist/**', '--exclude', 'node_modules/**,*.log']);
+  assert.deepEqual(parsed.exclude, ['dist/**', 'node_modules/**', '*.log']);
+  assert.throws(() => parseArgs(['--exclude', '']), UsageError);
+});
+
 test('CLI end-to-end writes HTML, poster and JSON', (t) => {
   const repo = makeRepo();
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'gitropolis out '));

@@ -19,8 +19,8 @@ function writeOutput(filePath, content) {
 
 /**
  * Run the full pipeline: collect -> analyze -> layout -> render -> write.
- * Options: { repo, output, poster, json, theme, since, maxBuildings, districts,
- *            showTraffic, autoTour }.
+ * Options: { repo, output, poster, json, theme, since, exclude, maxBuildings,
+ *            districts, showTraffic, autoTour }.
  */
 function run(options = {}) {
   const opts = options && typeof options === 'object' ? options : {};

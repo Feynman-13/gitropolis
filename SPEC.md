@@ -125,8 +125,9 @@ Requirements:
 ## CLI (`bin/gitropolis.js`, `index.js`)
 
 - `gitropolis [repo] -o city.html [--poster poster.svg] [--json data.json]`
-- Flags: `--theme day|night`, `--since <date>`, `--max-buildings <n>`,
-  `--districts <n>`, `--open`, `-h/--help`, `-v/--version`.
+- Flags: `--theme day|night`, `--since <date>`, `--exclude <glob>` (repeatable,
+  comma-separated; supports `*`, `**`, `?` and directory names),
+  `--max-buildings <n>`, `--districts <n>`, `--open`, `-h/--help`, `-v/--version`.
 - Exit codes: 0 ok, 1 usage error, 2 analysis error.
 - `index.js` exports `analyze`, `layout`, `renderHtml`, `renderPoster`,
   `collectGitData`, and `run`.

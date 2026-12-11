@@ -15,6 +15,7 @@ Options:
       --json <file>         Also write the raw city JSON
       --theme day|night     Default renderer theme (default: day)
       --since <date>        Only consider commits since this date
+      --exclude <glob>      Skip matching paths (repeatable, comma-separated)
       --max-buildings <n>   Cap the number of buildings (default: 1200)
       --districts <n>       Cap the number of districts (default: 24)
       --open                Open the generated HTML in your browser
@@ -29,6 +30,7 @@ Exit codes:
 Examples:
   gitropolis . -o city.html --theme night
   gitropolis ./my-repo -o out/city.html --poster out/poster.svg
+  gitropolis . -o city.html --exclude "dist/**,node_modules/**"
 `;
 
 const enabled = Boolean(process.env.FORCE_COLOR) ||

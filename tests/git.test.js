@@ -13,6 +13,8 @@ const {
   parseShortlog,
   unquotePath,
   sampleEvenly,
+  compileExclude,
+  isExcluded,
 } = require('../lib/git.js');
 
 function git(dir, args, env) {
@@ -73,6 +75,23 @@ test('collectGitData reads a real repository with paths containing spaces', (t) 
   assert.ok(data.files.every((file) => !file.path.includes('"')), 'paths are unquoted');
   assert.ok(data.repo.languages.some((lang) => lang.name === 'JavaScript'));
   assert.ok(data.commits.every((commit) => typeof commit.hash === 'string' && commit.hash.length > 0));
+});
+
+test('--exclude globs skip files and whole subtrees', (t) => {
+  const dir = makeFixture();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const patterns = ['docs/**', '*.md'];
+  const matchers = compileExclude(patterns);
+  assert.ok(isExcluded('docs/guide.md', matchers));
+  assert.ok(isExcluded('README.md', matchers));
+  assert.ok(!isExcluded('src/app.js', matchers));
+
+  const data = collectGitData(dir, { exclude: patterns });
+  assert.ok(!data.files.some((file) => file.path.startsWith('docs/')), 'docs subtree excluded');
+  assert.ok(!data.files.some((file) => file.path.endsWith('.md')), 'markdown excluded');
+  assert.ok(data.files.some((file) => file.path === 'src/app.js'));
+  assert.equal(data.repo.files, data.files.length);
 });
 
 test('collectGitData handles an empty repository without throwing', (t) => {

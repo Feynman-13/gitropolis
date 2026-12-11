@@ -70,6 +70,7 @@ gitropolis [repo] -o <file> [options]
 | `--json <file>` | Also write the raw city data as JSON. | none |
 | `--theme day\|night` | Initial theme of the generated report. | `day` |
 | `--since <date>` | Only consider commits on or after this date for the time machine. | all history |
+| `--exclude <glob>` | Skip matching paths; repeatable and comma-separated. Supports `*`, `**`, `?` and directory names. | none |
 | `--max-buildings <n>` | Cap the number of buildings by lines of code. | `1200` |
 | `--districts <n>` | Cap the number of districts shown. | `24` |
 | `--open` | Open the generated report in your browser when done. | off |
@@ -199,6 +200,11 @@ network calls. You can open it on a plane.
 The time slider is built from commit history. Shallow clones (`--depth 1`) and
 repositories with very few commits produce little history. Use a full clone or
 adjust `--since`.
+
+**Can I hide generated or vendored files?**
+Yes: `gitropolis . -o city.html --exclude "dist/**,node_modules/**,*.lock"`.
+Patterns are matched against tracked repo-relative paths; a plain directory name
+excludes its whole subtree.
 
 **How are building heights and colors decided?**
 Height scales with lines of code in the working tree, clamped to a readable

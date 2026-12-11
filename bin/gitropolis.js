@@ -21,6 +21,7 @@ function parseArgs(argv) {
     json: null,
     theme: 'day',
     since: null,
+    exclude: [],
     maxBuildings: 1200,
     districts: 24,
     open: false,
@@ -75,6 +76,14 @@ function parseArgs(argv) {
         options.since = valueFor(i, arg);
         i += 1;
         break;
+      case '--exclude': {
+        const raw = valueFor(i, arg);
+        const patterns = raw.split(',').map((item) => item.trim()).filter(Boolean);
+        if (patterns.length === 0) throw new UsageError('Missing glob patterns for --exclude');
+        options.exclude.push(...patterns);
+        i += 1;
+        break;
+      }
       case '--max-buildings': {
         const raw = valueFor(i, arg);
         const parsed = Number.parseInt(raw, 10);

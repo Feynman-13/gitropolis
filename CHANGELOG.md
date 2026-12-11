@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Planned work is tracked here. Nothing in this section is released yet.
+Nothing in this section is released yet.
+
+### Added
+
+- `--exclude <glob>` CLI flag and Action input for skipping vendored/generated
+  paths, with `*`, `**`, `?`, comma-separated and repeatable patterns.
 
 ## [1.0.0] - 2026-12-12
 
