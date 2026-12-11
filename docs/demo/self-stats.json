@@ -1,49 +1,49 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T17:17:04.693Z",
+  "generatedAt": "2026-12-11T17:22:07.549Z",
   "repo": {
     "name": "gitropolis",
     "path": "D:\\做梦\\gitropolis",
     "branch": "main",
-    "commits": 1,
-    "files": 49,
+    "commits": 4,
+    "files": 53,
     "contributors": 1,
     "languages": [
       {
         "name": "JavaScript",
-        "bytes": 3321,
+        "bytes": 3391,
         "color": "#f1e05a",
-        "percent": 45
+        "percent": 36.9
       },
       {
         "name": "JSON",
-        "bytes": 1109,
+        "bytes": 2393,
         "color": "#a3b1c6",
-        "percent": 15
+        "percent": 26
       },
       {
         "name": "HTML",
-        "bytes": 1030,
+        "bytes": 1229,
         "color": "#e34c26",
-        "percent": 13.9
-      },
-      {
-        "name": "Markdown",
-        "bytes": 915,
-        "color": "#8b93ff",
-        "percent": 12.4
+        "percent": 13.4
       },
       {
         "name": "XML",
-        "bytes": 772,
+        "bytes": 996,
         "color": "#0060ac",
-        "percent": 10.5
+        "percent": 10.8
+      },
+      {
+        "name": "Markdown",
+        "bytes": 927,
+        "color": "#8b93ff",
+        "percent": 10.1
       },
       {
         "name": "YAML",
-        "bytes": 195,
+        "bytes": 207,
         "color": "#cb171e",
-        "percent": 2.6
+        "percent": 2.3
       },
       {
         "name": "Git Ignore",
@@ -55,10 +55,10 @@
         "name": "Other",
         "bytes": 21,
         "color": "#94a3b8",
-        "percent": 0.3
+        "percent": 0.2
       }
     ],
-    "since": "2026-12-12T01:16:45+08:00"
+    "since": "2026-12-12T01:22:06+08:00"
   },
   "meta": {
     "title": "gitropolis — a city built from code",
@@ -72,10 +72,10 @@
       "path": "docs",
       "x": 0,
       "y": 0,
-      "w": 8,
+      "w": 9,
       "h": 7,
-      "fileCount": 14,
-      "loc": 3451,
+      "fileCount": 17,
+      "loc": 5158,
       "commitCount": 0,
       "color": "#4f7cff"
     },
@@ -83,25 +83,25 @@
       "id": "assets",
       "name": "assets",
       "path": "assets",
-      "x": 11,
+      "x": 12,
       "y": 0,
-      "w": 6,
-      "h": 5,
-      "fileCount": 7,
+      "w": 7,
+      "h": 6,
+      "fileCount": 8,
       "loc": 230,
-      "commitCount": 0,
+      "commitCount": 1,
       "color": "#a06bff"
     },
     {
       "id": "lib",
       "name": "lib",
       "path": "lib",
-      "x": 22,
+      "x": 24,
       "y": 0,
       "w": 6,
       "h": 5,
       "fileCount": 5,
-      "loc": 1928,
+      "loc": 1962,
       "commitCount": 0,
       "color": "#ff6b9d"
     },
@@ -109,12 +109,12 @@
       "id": "tests",
       "name": "tests",
       "path": "tests",
-      "x": 33,
+      "x": 36,
       "y": 0,
       "w": 6,
       "h": 5,
       "fileCount": 5,
-      "loc": 462,
+      "loc": 487,
       "commitCount": 0,
       "color": "#37c9a8"
     },
@@ -122,13 +122,13 @@
       "id": ".github",
       "name": ".github",
       "path": ".github",
-      "x": 44,
+      "x": 48,
       "y": 0,
       "w": 6,
       "h": 5,
       "fileCount": 3,
       "loc": 114,
-      "commitCount": 1,
+      "commitCount": 2,
       "color": "#ffb84d"
     },
     {
@@ -140,7 +140,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 2,
-      "loc": 250,
+      "loc": 261,
       "commitCount": 0,
       "color": "#5bc0eb"
     },
@@ -148,7 +148,7 @@
       "id": ".gitignore",
       "name": ".gitignore",
       "path": ".gitignore",
-      "x": 11,
+      "x": 12,
       "y": 10,
       "w": 6,
       "h": 5,
@@ -161,12 +161,12 @@
       "id": "action.yml",
       "name": "action.yml",
       "path": "action.yml",
-      "x": 22,
+      "x": 24,
       "y": 10,
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 81,
+      "loc": 93,
       "commitCount": 0,
       "color": "#8bd450"
     },
@@ -174,20 +174,20 @@
       "id": "CHANGELOG.md",
       "name": "CHANGELOG.md",
       "path": "CHANGELOG.md",
-      "x": 33,
+      "x": 36,
       "y": 10,
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 37,
-      "commitCount": 0,
+      "loc": 42,
+      "commitCount": 1,
       "color": "#c77dff"
     },
     {
       "id": "CODE_OF_CONDUCT.md",
       "name": "CODE_OF_CONDUCT.md",
       "path": "CODE_OF_CONDUCT.md",
-      "x": 44,
+      "x": 48,
       "y": 10,
       "w": 6,
       "h": 5,
@@ -213,7 +213,7 @@
       "id": "demo",
       "name": "demo",
       "path": "demo",
-      "x": 11,
+      "x": 12,
       "y": 20,
       "w": 6,
       "h": 5,
@@ -226,7 +226,7 @@
       "id": "examples",
       "name": "examples",
       "path": "examples",
-      "x": 22,
+      "x": 24,
       "y": 20,
       "w": 6,
       "h": 5,
@@ -239,7 +239,7 @@
       "id": "index.js",
       "name": "index.js",
       "path": "index.js",
-      "x": 33,
+      "x": 36,
       "y": 20,
       "w": 6,
       "h": 5,
@@ -252,7 +252,7 @@
       "id": "LICENSE",
       "name": "LICENSE",
       "path": "LICENSE",
-      "x": 44,
+      "x": 48,
       "y": 20,
       "w": 6,
       "h": 5,
@@ -278,12 +278,12 @@
       "id": "README.md",
       "name": "README.md",
       "path": "README.md",
-      "x": 11,
+      "x": 12,
       "y": 30,
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 243,
+      "loc": 249,
       "commitCount": 0,
       "color": "#4f7cff"
     },
@@ -291,7 +291,7 @@
       "id": "SECURITY.md",
       "name": "SECURITY.md",
       "path": "SECURITY.md",
-      "x": 22,
+      "x": 24,
       "y": 30,
       "w": 6,
       "h": 5,
@@ -304,12 +304,12 @@
       "id": "SPEC.md",
       "name": "SPEC.md",
       "path": "SPEC.md",
-      "x": 33,
+      "x": 36,
       "y": 30,
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 153,
+      "loc": 154,
       "commitCount": 0,
       "color": "#ff6b9d"
     }
@@ -320,11 +320,11 @@
       "districtId": "lib",
       "path": "lib/city-engine.js",
       "name": "city-engine.js",
-      "x": 23,
+      "x": 25,
       "y": 1,
       "w": 2,
       "d": 2,
-      "height": 64,
+      "height": 54,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 626,
@@ -345,21 +345,21 @@
     {
       "id": "b2",
       "districtId": "lib",
-      "path": "lib/layout.js",
-      "name": "layout.js",
-      "x": 26,
+      "path": "lib/git.js",
+      "name": "git.js",
+      "x": 28,
       "y": 1,
       "w": 1,
       "d": 1,
-      "height": 52,
+      "height": 44,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 507,
-      "commits": 1,
+      "loc": 513,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -372,16 +372,16 @@
     {
       "id": "b3",
       "districtId": "lib",
-      "path": "lib/git.js",
-      "name": "git.js",
-      "x": 23,
+      "path": "lib/layout.js",
+      "name": "layout.js",
+      "x": 25,
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 49,
+      "height": 43,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 479,
+      "loc": 507,
       "commits": 1,
       "lastCommit": {
         "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
@@ -401,11 +401,11 @@
       "districtId": "lib",
       "path": "lib/poster.js",
       "name": "poster.js",
-      "x": 24,
+      "x": 26,
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 18,
+      "height": 15,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 179,
@@ -428,11 +428,11 @@
       "districtId": "lib",
       "path": "lib/render.js",
       "name": "render.js",
-      "x": 25,
+      "x": 27,
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 14,
+      "height": 12,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 137,
@@ -455,19 +455,19 @@
       "districtId": "tests",
       "path": "tests/git.test.js",
       "name": "git.test.js",
-      "x": 34,
+      "x": 37,
       "y": 1,
       "w": 2,
       "d": 2,
       "height": 13,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 129,
-      "commits": 1,
+      "loc": 148,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -482,11 +482,11 @@
       "districtId": "tests",
       "path": "tests/layout.test.js",
       "name": "layout.test.js",
-      "x": 37,
+      "x": 40,
       "y": 1,
       "w": 1,
       "d": 1,
-      "height": 13,
+      "height": 11,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 128,
@@ -509,19 +509,19 @@
       "districtId": "tests",
       "path": "tests/cli.test.js",
       "name": "cli.test.js",
-      "x": 34,
+      "x": 37,
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 10,
+      "height": 9,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 95,
-      "commits": 1,
+      "loc": 101,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -536,7 +536,7 @@
       "districtId": "tests",
       "path": "tests/poster.test.js",
       "name": "poster.test.js",
-      "x": 35,
+      "x": 38,
       "y": 2,
       "w": 1,
       "d": 1,
@@ -563,7 +563,7 @@
       "districtId": "tests",
       "path": "tests/render.test.js",
       "name": "render.test.js",
-      "x": 36,
+      "x": 39,
       "y": 2,
       "w": 1,
       "d": 1,
@@ -590,7 +590,7 @@
       "districtId": ".github",
       "path": ".github/workflows/pages.yml",
       "name": "pages.yml",
-      "x": 45,
+      "x": 49,
       "y": 1,
       "w": 2,
       "d": 2,
@@ -617,7 +617,7 @@
       "districtId": ".github",
       "path": ".github/workflows/city.yml",
       "name": "city.yml",
-      "x": 48,
+      "x": 52,
       "y": 1,
       "w": 1,
       "d": 1,
@@ -644,7 +644,7 @@
       "districtId": ".github",
       "path": ".github/workflows/ci.yml",
       "name": "ci.yml",
-      "x": 45,
+      "x": 49,
       "y": 2,
       "w": 1,
       "d": 1,
@@ -652,11 +652,11 @@
       "color": "#cb171e",
       "language": "YAML",
       "loc": 35,
-      "commits": 1,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "6693f749b929e961e174ced04d289d81a8ec7cf9",
+        "date": "2026-12-12T01:19:26+08:00",
+        "message": "fix: YAML action description and Node 22 test glob",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -675,15 +675,15 @@
       "y": 11,
       "w": 2,
       "d": 2,
-      "height": 20,
+      "height": 17,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 192,
-      "commits": 1,
+      "loc": 201,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -705,12 +705,12 @@
       "height": 8,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 58,
-      "commits": 1,
+      "loc": 60,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -725,7 +725,7 @@
       "districtId": ".gitignore",
       "path": ".gitignore",
       "name": ".gitignore",
-      "x": 13,
+      "x": 14,
       "y": 11,
       "w": 2,
       "d": 2,
@@ -752,19 +752,19 @@
       "districtId": "action.yml",
       "path": "action.yml",
       "name": "action.yml",
-      "x": 24,
+      "x": 26,
       "y": 11,
       "w": 2,
       "d": 2,
       "height": 8,
       "color": "#cb171e",
       "language": "YAML",
-      "loc": 81,
-      "commits": 1,
+      "loc": 93,
+      "commits": 3,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -779,7 +779,7 @@
       "districtId": "index.js",
       "path": "index.js",
       "name": "index.js",
-      "x": 35,
+      "x": 38,
       "y": 21,
       "w": 2,
       "d": 2,
@@ -787,11 +787,11 @@
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 55,
-      "commits": 1,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "3337bdb7956d13418751303569c37d289dd94022",
+        "date": "2026-12-12T01:22:06+08:00",
+        "message": "feat: add --exclude globs for vendored paths",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -814,11 +814,11 @@
       "color": "#a3b1c6",
       "language": "JSON",
       "loc": 39,
-      "commits": 1,
+      "commits": 2,
       "lastCommit": {
-        "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
-        "date": "2026-12-12T01:16:45+08:00",
-        "message": "feat: initial Gitropolis city generator",
+        "hash": "6693f749b929e961e174ced04d289d81a8ec7cf9",
+        "date": "2026-12-12T01:19:26+08:00",
+        "message": "fix: YAML action description and Node 22 test glob",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -833,21 +833,21 @@
     {
       "x1": 0,
       "y1": 0,
-      "x2": 8,
+      "x2": 9,
       "y2": 0,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 8,
+      "x1": 9,
       "y1": 0,
-      "x2": 8,
+      "x2": 9,
       "y2": 7,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 8,
+      "x1": 9,
       "y1": 7,
       "x2": 0,
       "y2": 7,
@@ -863,134 +863,134 @@
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 0,
-      "x2": 17,
+      "x2": 19,
+      "y2": 0,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 19,
+      "y1": 0,
+      "x2": 19,
+      "y2": 6,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 19,
+      "y1": 6,
+      "x2": 12,
+      "y2": 6,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 12,
+      "y1": 6,
+      "x2": 12,
+      "y2": 0,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 24,
+      "y1": 0,
+      "x2": 30,
       "y2": 0,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 30,
       "y1": 0,
-      "x2": 17,
+      "x2": 30,
       "y2": 5,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 30,
       "y1": 5,
-      "x2": 11,
+      "x2": 24,
       "y2": 5,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 24,
       "y1": 5,
-      "x2": 11,
+      "x2": 24,
       "y2": 0,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 36,
       "y1": 0,
-      "x2": 28,
+      "x2": 42,
       "y2": 0,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 42,
       "y1": 0,
-      "x2": 28,
+      "x2": 42,
       "y2": 5,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 42,
       "y1": 5,
-      "x2": 22,
+      "x2": 36,
       "y2": 5,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 36,
       "y1": 5,
-      "x2": 22,
+      "x2": 36,
       "y2": 0,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 48,
       "y1": 0,
-      "x2": 39,
-      "y2": 0,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 39,
-      "y1": 0,
-      "x2": 39,
-      "y2": 5,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 39,
-      "y1": 5,
-      "x2": 33,
-      "y2": 5,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 33,
-      "y1": 5,
-      "x2": 33,
-      "y2": 0,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 44,
-      "y1": 0,
-      "x2": 50,
-      "y2": 0,
-      "width": 2,
-      "traffic": 1
-    },
-    {
-      "x1": 50,
-      "y1": 0,
-      "x2": 50,
-      "y2": 5,
-      "width": 2,
-      "traffic": 1
-    },
-    {
-      "x1": 50,
-      "y1": 5,
-      "x2": 44,
-      "y2": 5,
-      "width": 2,
-      "traffic": 1
-    },
-    {
-      "x1": 44,
-      "y1": 5,
-      "x2": 44,
+      "x2": 54,
       "y2": 0,
       "width": 2,
       "traffic": 1
     },
     {
+      "x1": 54,
+      "y1": 0,
+      "x2": 54,
+      "y2": 5,
+      "width": 2,
+      "traffic": 1
+    },
+    {
+      "x1": 54,
+      "y1": 5,
+      "x2": 48,
+      "y2": 5,
+      "width": 2,
+      "traffic": 1
+    },
+    {
+      "x1": 48,
+      "y1": 5,
+      "x2": 48,
+      "y2": 0,
+      "width": 2,
+      "traffic": 1
+    },
+    {
       "x1": 0,
       "y1": 10,
       "x2": 6,
@@ -1023,129 +1023,129 @@
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 10,
-      "x2": 17,
+      "x2": 18,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 10,
-      "x2": 17,
+      "x2": 18,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 15,
-      "x2": 11,
+      "x2": 12,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 15,
-      "x2": 11,
+      "x2": 12,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 10,
-      "x2": 28,
+      "x2": 30,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 10,
-      "x2": 28,
+      "x2": 30,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 15,
-      "x2": 22,
+      "x2": 24,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 15,
-      "x2": 22,
+      "x2": 24,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 36,
       "y1": 10,
-      "x2": 39,
+      "x2": 42,
+      "y2": 10,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 42,
+      "y1": 10,
+      "x2": 42,
+      "y2": 15,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 42,
+      "y1": 15,
+      "x2": 36,
+      "y2": 15,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 36,
+      "y1": 15,
+      "x2": 36,
+      "y2": 10,
+      "width": 2,
+      "traffic": 0.5
+    },
+    {
+      "x1": 48,
+      "y1": 10,
+      "x2": 54,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 54,
       "y1": 10,
-      "x2": 39,
+      "x2": 54,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 54,
       "y1": 15,
-      "x2": 33,
+      "x2": 48,
       "y2": 15,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 48,
       "y1": 15,
-      "x2": 33,
-      "y2": 10,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 44,
-      "y1": 10,
-      "x2": 50,
-      "y2": 10,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 50,
-      "y1": 10,
-      "x2": 50,
-      "y2": 15,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 50,
-      "y1": 15,
-      "x2": 44,
-      "y2": 15,
-      "width": 2,
-      "traffic": 0.05
-    },
-    {
-      "x1": 44,
-      "y1": 15,
-      "x2": 44,
+      "x2": 48,
       "y2": 10,
       "width": 2,
       "traffic": 0.05
@@ -1183,129 +1183,129 @@
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 20,
-      "x2": 17,
+      "x2": 18,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 20,
-      "x2": 17,
+      "x2": 18,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 25,
-      "x2": 11,
+      "x2": 12,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 25,
-      "x2": 11,
+      "x2": 12,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 20,
-      "x2": 28,
+      "x2": 30,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 20,
-      "x2": 28,
+      "x2": 30,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 25,
-      "x2": 22,
+      "x2": 24,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 25,
-      "x2": 22,
+      "x2": 24,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 36,
       "y1": 20,
-      "x2": 39,
+      "x2": 42,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 42,
       "y1": 20,
-      "x2": 39,
+      "x2": 42,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 42,
       "y1": 25,
-      "x2": 33,
+      "x2": 36,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 36,
       "y1": 25,
-      "x2": 33,
+      "x2": 36,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 44,
+      "x1": 48,
       "y1": 20,
-      "x2": 50,
+      "x2": 54,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 50,
+      "x1": 54,
       "y1": 20,
-      "x2": 50,
+      "x2": 54,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 50,
+      "x1": 54,
       "y1": 25,
-      "x2": 44,
+      "x2": 48,
       "y2": 25,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 44,
+      "x1": 48,
       "y1": 25,
-      "x2": 44,
+      "x2": 48,
       "y2": 20,
       "width": 2,
       "traffic": 0.05
@@ -1343,105 +1343,105 @@
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 30,
-      "x2": 17,
+      "x2": 18,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 30,
-      "x2": 17,
+      "x2": 18,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 17,
+      "x1": 18,
       "y1": 35,
-      "x2": 11,
+      "x2": 12,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 11,
+      "x1": 12,
       "y1": 35,
-      "x2": 11,
+      "x2": 12,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 30,
-      "x2": 28,
+      "x2": 30,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 30,
-      "x2": 28,
+      "x2": 30,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 28,
+      "x1": 30,
       "y1": 35,
-      "x2": 22,
+      "x2": 24,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 22,
+      "x1": 24,
       "y1": 35,
-      "x2": 22,
+      "x2": 24,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 36,
       "y1": 30,
-      "x2": 39,
+      "x2": 42,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 42,
       "y1": 30,
-      "x2": 39,
+      "x2": 42,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 39,
+      "x1": 42,
       "y1": 35,
-      "x2": 33,
+      "x2": 36,
       "y2": 35,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 33,
+      "x1": 36,
       "y1": 35,
-      "x2": 33,
+      "x2": 36,
       "y2": 30,
       "width": 2,
       "traffic": 0.05
     },
     {
-      "x1": 8,
+      "x1": 9,
       "y1": 3,
-      "x2": 11,
+      "x2": 12,
       "y2": 3,
       "width": 3,
       "traffic": 0.05
@@ -1463,30 +1463,30 @@
       "y": 3,
       "height": 63,
       "color": "#ff8bd1",
-      "commits": 2
+      "commits": 8
     }
   ],
   "parks": [
     {
       "x": 0,
       "y": 0,
-      "w": 8,
+      "w": 9,
       "h": 7
     },
     {
-      "x": 11,
+      "x": 12,
       "y": 0,
-      "w": 6,
-      "h": 5
+      "w": 7,
+      "h": 6
     },
     {
-      "x": 33,
+      "x": 36,
       "y": 10,
       "w": 6,
       "h": 5
     },
     {
-      "x": 44,
+      "x": 48,
       "y": 10,
       "w": 6,
       "h": 5
@@ -1498,37 +1498,37 @@
       "h": 5
     },
     {
-      "x": 11,
+      "x": 12,
       "y": 20,
       "w": 6,
       "h": 5
     },
     {
-      "x": 22,
+      "x": 24,
       "y": 20,
       "w": 6,
       "h": 5
     },
     {
-      "x": 44,
+      "x": 48,
       "y": 20,
       "w": 6,
       "h": 5
     },
     {
-      "x": 11,
+      "x": 12,
       "y": 30,
       "w": 6,
       "h": 5
     },
     {
-      "x": 22,
+      "x": 24,
       "y": 30,
       "w": 6,
       "h": 5
     },
     {
-      "x": 33,
+      "x": 36,
       "y": 30,
       "w": 6,
       "h": 5
@@ -1543,6 +1543,33 @@
       "message": "feat: initial Gitropolis city generator",
       "filesChanged": 49,
       "districtId": ".github"
+    },
+    {
+      "index": 1,
+      "hash": "956d930e65d146c5f817530204eecf025759f12e",
+      "date": "2026-12-12T01:17:28+08:00",
+      "author": "Feynman-13",
+      "message": "docs: add self-generated city and live online preview",
+      "filesChanged": 4,
+      "districtId": "assets"
+    },
+    {
+      "index": 2,
+      "hash": "6693f749b929e961e174ced04d289d81a8ec7cf9",
+      "date": "2026-12-12T01:19:26+08:00",
+      "author": "Feynman-13",
+      "message": "fix: YAML action description and Node 22 test glob",
+      "filesChanged": 3,
+      "districtId": ".github"
+    },
+    {
+      "index": 3,
+      "hash": "3337bdb7956d13418751303569c37d289dd94022",
+      "date": "2026-12-12T01:22:06+08:00",
+      "author": "Feynman-13",
+      "message": "feat: add --exclude globs for vendored paths",
+      "filesChanged": 10,
+      "districtId": "CHANGELOG.md"
     }
   ]
 }
