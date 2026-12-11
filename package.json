@@ -1,6 +1,6 @@
 {
   "name": "gitropolis",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn any Git repository into a living isometric city — offline, single-file HTML.",
   "license": "MIT",
   "main": "index.js",

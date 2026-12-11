@@ -2,7 +2,7 @@
 
 /** Gitropolis CLI help text and tiny terminal formatting helpers. */
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 const HELP_TEXT = `Gitropolis ${VERSION} — Your codebase is a city. Explore it.
 

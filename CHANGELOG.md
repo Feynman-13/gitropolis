@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing in this section is released yet.
 
+## [1.1.0] - 2026-12-12
+
 ### Added
 
 - `--exclude <glob>` CLI flag and Action input for skipping vendored/generated
@@ -38,5 +40,6 @@ Nothing in this section is released yet.
 - A GitHub Action for generating a city in CI.
 - Documentation, a landing page, a pre-generated demo, and examples.
 
-[Unreleased]: https://github.com/Feynman-13/gitropolis/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Feynman-13/gitropolis/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Feynman-13/gitropolis/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Feynman-13/gitropolis/releases/tag/v1.0.0
