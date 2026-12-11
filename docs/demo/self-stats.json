@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T17:22:07.549Z",
+  "generatedAt": "2026-12-11T17:22:50.838Z",
   "repo": {
     "name": "gitropolis",
     "path": "D:\\做梦\\gitropolis",
     "branch": "main",
-    "commits": 4,
+    "commits": 6,
     "files": 53,
     "contributors": 1,
     "languages": [
@@ -13,29 +13,29 @@
         "name": "JavaScript",
         "bytes": 3391,
         "color": "#f1e05a",
-        "percent": 36.9
+        "percent": 37
       },
       {
         "name": "JSON",
-        "bytes": 2393,
+        "bytes": 2388,
         "color": "#a3b1c6",
         "percent": 26
       },
       {
         "name": "HTML",
-        "bytes": 1229,
+        "bytes": 1211,
         "color": "#e34c26",
-        "percent": 13.4
+        "percent": 13.2
       },
       {
         "name": "XML",
-        "bytes": 996,
+        "bytes": 997,
         "color": "#0060ac",
-        "percent": 10.8
+        "percent": 10.9
       },
       {
         "name": "Markdown",
-        "bytes": 927,
+        "bytes": 930,
         "color": "#8b93ff",
         "percent": 10.1
       },
@@ -58,7 +58,7 @@
         "percent": 0.2
       }
     ],
-    "since": "2026-12-12T01:22:06+08:00"
+    "since": "2026-12-12T01:22:50+08:00"
   },
   "meta": {
     "title": "gitropolis — a city built from code",
@@ -75,8 +75,8 @@
       "w": 9,
       "h": 7,
       "fileCount": 17,
-      "loc": 5158,
-      "commitCount": 0,
+      "loc": 5136,
+      "commitCount": 1,
       "color": "#4f7cff"
     },
     {
@@ -179,8 +179,8 @@
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 42,
-      "commitCount": 1,
+      "loc": 45,
+      "commitCount": 2,
       "color": "#c77dff"
     },
     {
@@ -378,7 +378,7 @@
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 43,
+      "height": 44,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 507,
@@ -706,11 +706,11 @@
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 60,
-      "commits": 2,
+      "commits": 3,
       "lastCommit": {
-        "hash": "3337bdb7956d13418751303569c37d289dd94022",
-        "date": "2026-12-12T01:22:06+08:00",
-        "message": "feat: add --exclude globs for vendored paths",
+        "hash": "8c5c3d7c85abad3ef996e4d83e92e479f8d1c7e5",
+        "date": "2026-12-12T01:22:50+08:00",
+        "message": "chore: release 1.1.0",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -814,11 +814,11 @@
       "color": "#a3b1c6",
       "language": "JSON",
       "loc": 39,
-      "commits": 2,
+      "commits": 3,
       "lastCommit": {
-        "hash": "6693f749b929e961e174ced04d289d81a8ec7cf9",
-        "date": "2026-12-12T01:19:26+08:00",
-        "message": "fix: YAML action description and Node 22 test glob",
+        "hash": "8c5c3d7c85abad3ef996e4d83e92e479f8d1c7e5",
+        "date": "2026-12-12T01:22:50+08:00",
+        "message": "chore: release 1.1.0",
         "author": "Feynman-13"
       },
       "contributors": [
@@ -836,7 +836,7 @@
       "x2": 9,
       "y2": 0,
       "width": 2,
-      "traffic": 0.05
+      "traffic": 0.5
     },
     {
       "x1": 9,
@@ -844,7 +844,7 @@
       "x2": 9,
       "y2": 7,
       "width": 2,
-      "traffic": 0.05
+      "traffic": 0.5
     },
     {
       "x1": 9,
@@ -852,7 +852,7 @@
       "x2": 0,
       "y2": 7,
       "width": 2,
-      "traffic": 0.05
+      "traffic": 0.5
     },
     {
       "x1": 0,
@@ -860,7 +860,7 @@
       "x2": 0,
       "y2": 0,
       "width": 2,
-      "traffic": 0.05
+      "traffic": 0.5
     },
     {
       "x1": 12,
@@ -1092,7 +1092,7 @@
       "x2": 42,
       "y2": 10,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 42,
@@ -1100,7 +1100,7 @@
       "x2": 42,
       "y2": 15,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 42,
@@ -1108,7 +1108,7 @@
       "x2": 36,
       "y2": 15,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 36,
@@ -1116,7 +1116,7 @@
       "x2": 36,
       "y2": 10,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 48,
@@ -1444,7 +1444,7 @@
       "x2": 12,
       "y2": 3,
       "width": 3,
-      "traffic": 0.05
+      "traffic": 0.5
     },
     {
       "x1": 4,
@@ -1452,7 +1452,7 @@
       "x2": 4,
       "y2": 10,
       "width": 3,
-      "traffic": 0.05
+      "traffic": 0.5
     }
   ],
   "landmarks": [
@@ -1463,7 +1463,7 @@
       "y": 3,
       "height": 63,
       "color": "#ff8bd1",
-      "commits": 8
+      "commits": 12
     }
   ],
   "parks": [
@@ -1569,6 +1569,24 @@
       "author": "Feynman-13",
       "message": "feat: add --exclude globs for vendored paths",
       "filesChanged": 10,
+      "districtId": "CHANGELOG.md"
+    },
+    {
+      "index": 4,
+      "hash": "70a8faf0ca4a54eb533d92c8c7c2c6c35cdfdaa1",
+      "date": "2026-12-12T01:22:07+08:00",
+      "author": "Feynman-13",
+      "message": "docs: refresh self-generated city",
+      "filesChanged": 3,
+      "districtId": "docs"
+    },
+    {
+      "index": 5,
+      "hash": "8c5c3d7c85abad3ef996e4d83e92e479f8d1c7e5",
+      "date": "2026-12-12T01:22:50+08:00",
+      "author": "Feynman-13",
+      "message": "chore: release 1.1.0",
+      "filesChanged": 3,
       "districtId": "CHANGELOG.md"
     }
   ]
