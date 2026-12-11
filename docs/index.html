@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gitropolis turns a Git repository into a living isometric city in a single self-contained, offline HTML file. Zero dependencies, Node.js 18+.">
+<meta name="color-scheme" content="dark">
+<title>Gitropolis — Your codebase is a city. Explore it.</title>
+<style>
+  :root{
+    --bg:#0a0f1e; --bg2:#111a30; --panel:rgba(255,255,255,.045);
+    --panel2:rgba(255,255,255,.075); --line:rgba(160,190,255,.16);
+    --text:#eef3ff; --muted:#adbbd6; --accent:#6ee7ff; --accent2:#a78bfa;
+    --accent3:#ff8bd1; --ok:#8ef0bd; --radius:16px;
+    --shadow:0 22px 60px rgba(0,0,0,.45);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--sans); color:var(--text); background:var(--bg);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 78% -8%,rgba(110,231,255,.16),transparent 60%),
+      radial-gradient(760px 520px at 8% 18%,rgba(167,139,250,.14),transparent 62%),
+      linear-gradient(180deg,#0a0f1e 0%,#0b1224 45%,#0a0f1e 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  img,svg{max-width:100%}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--accent); color:#06121f;
+    padding:10px 16px; z-index:99; border-radius:0 0 10px 0; font-weight:700}
+  .skip:focus{left:0}
+  .wrap{width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+  .eyebrow{font:700 12px/1.4 var(--mono); letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 12px}
+  h1,h2,h3{line-height:1.15; letter-spacing:-.02em; margin:0}
+  h1{font-size:clamp(2.5rem,6.2vw,4.6rem); font-weight:800}
+  h2{font-size:clamp(1.8rem,3.6vw,2.7rem); font-weight:780}
+  h3{font-size:1.1rem; font-weight:700}
+  p{margin:0 0 1em}
+  .muted{color:var(--muted)}
+  .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 55%,var(--accent3));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* Header */
+  header{border-bottom:1px solid var(--line); background:rgba(10,15,30,.72);
+    backdrop-filter:blur(12px); position:relative; z-index:5}
+  .nav{display:flex; align-items:center; gap:20px; min-height:68px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem;
+    color:var(--text); letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:30px; height:30px; flex:none}
+  .nav-links{display:flex; gap:22px; margin-left:auto; align-items:center; flex-wrap:wrap}
+  .nav-links a{color:var(--muted); font-size:.94rem; font-weight:600}
+  .nav-links a:hover{color:var(--text); text-decoration:none}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:11px 18px; border-radius:11px; font-weight:700; font-size:.95rem;
+    border:1px solid transparent; line-height:1.2; text-decoration:none; cursor:pointer;
+    transition:transform .16s ease,border-color .16s ease,background .16s ease}
+  .btn:hover{text-decoration:none; transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(100deg,var(--accent),var(--accent2));
+    color:#08122a; box-shadow:0 8px 24px rgba(110,231,255,.22)}
+  .btn-secondary{border-color:var(--line); background:var(--panel); color:var(--text)}
+  .btn-secondary:hover{border-color:var(--accent); background:var(--panel2)}
+  .btn-small{padding:8px 14px; font-size:.86rem}
+
+  /* Hero */
+  .hero{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center;
+    padding:78px 0 66px}
+  .hero h1{margin-bottom:20px}
+  .lede{font-size:clamp(1.05rem,1.6vw,1.22rem); color:var(--muted); max-width:34em}
+  .lede strong{color:var(--text); font-weight:650}
+  .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+  .micro{margin-top:18px; font:500 .84rem/1.5 var(--mono); color:var(--muted)}
+  .hero-art{position:relative; min-width:0}
+  .hero-art::before{content:""; position:absolute; inset:8% 2% 2%; border-radius:50%;
+    background:radial-gradient(closest-side,rgba(110,231,255,.2),transparent 72%); filter:blur(24px)}
+  .hero-art svg{position:relative; display:block; width:100%; height:auto;
+    filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}
+  .traffic{animation:flow 5s linear infinite}
+  .traffic.slow{animation-duration:8s}
+  @keyframes flow{to{stroke-dashoffset:-120}}
+
+  /* Code card */
+  .code-card{background:linear-gradient(180deg,rgba(17,26,48,.92),rgba(11,17,34,.92));
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow); max-width:34em}
+  .code-bar{display:flex; align-items:center; gap:7px; padding:12px 15px;
+    border-bottom:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .dot{width:10px; height:10px; border-radius:50%; background:#ff6b81}
+  .dot:nth-child(2){background:#ffc857} .dot:nth-child(3){background:#8ef0bd}
+  .code-title{margin-left:8px; font:600 .78rem var(--mono); color:var(--muted)}
+  .copy{margin-left:auto; border:1px solid var(--line); background:var(--panel);
+    color:var(--muted); border-radius:8px; padding:5px 10px; font:600 .76rem var(--mono);
+    cursor:pointer}
+  .copy:hover{color:var(--text); border-color:var(--accent)}
+  pre{margin:0; padding:18px 18px 20px; overflow:auto; font:500 .86rem/1.75 var(--mono);
+    color:#dbe7ff; tab-size:2}
+  .c{color:#7f92b5} .k{color:var(--accent2)} .s{color:var(--ok)} .f{color:var(--accent)}
+
+  /* Sections */
+  section{padding:64px 0; border-top:1px solid var(--line)}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
+  .section-head{max-width:44em; margin-bottom:34px}
+  .section-head h2{margin-bottom:12px}
+  .features{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  .feature{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px; transition:border-color .18s ease,transform .18s ease}
+  .feature:hover{border-color:rgba(110,231,255,.5); transform:translateY(-3px)}
+  .feature .icon{width:42px; height:42px; display:grid; place-items:center; border-radius:12px;
+    background:rgba(110,231,255,.1); color:var(--accent); margin-bottom:16px}
+  .feature .icon svg{width:22px; height:22px}
+  .feature.violet .icon{background:rgba(167,139,250,.12); color:var(--accent2)}
+  .feature.pink .icon{background:rgba(255,139,209,.12); color:var(--accent3)}
+  .feature p{color:var(--muted); margin:0}
+
+  /* Demo frame */
+  .frame{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow)}
+  .frame-bar{display:flex; align-items:center; gap:10px; padding:12px 16px;
+    border-bottom:1px solid var(--line); font:600 .8rem var(--mono); color:var(--muted)}
+  .frame-bar .live{margin-left:auto; color:var(--ok); font-size:.78rem}
+  iframe{display:block; width:100%; height:min(62vh,520px); border:0; background:#0d1426}
+  .frame-note{padding:14px 16px; font-size:.9rem; color:var(--muted); border-top:1px solid var(--line)}
+  .frame-note a{font-weight:650}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line); padding:36px 0 44px; color:var(--muted); font-size:.9rem}
+  .foot-grid{display:flex; gap:24px; justify-content:space-between; flex-wrap:wrap}
+  .foot-links{display:flex; gap:18px; flex-wrap:wrap}
+  .honest{max-width:52em; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);
+    font-size:.84rem; line-height:1.7}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; gap:34px; padding-top:56px}
+    .hero-art{max-width:620px; margin-inline:auto}
+    .code-card{max-width:none}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    .nav{min-height:auto; padding:12px 0; gap:12px}
+    .nav-links{width:100%; margin-left:0; gap:14px}
+    .features{grid-template-columns:1fr}
+    section{padding:48px 0}
+    h1{font-size:clamp(2.2rem,10vw,3rem)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .traffic{animation:none}
+    .btn,.feature{transition:none}
+    .btn:hover,.feature:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Gitropolis home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#6ee7ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+        <path d="M16 2 30 10 16 18 2 10Z" fill="url(#bg1)"/>
+        <path d="M2 10 16 18 16 30 2 22Z" fill="#4f7cff"/>
+        <path d="M30 10 16 18 16 30 30 22Z" fill="#7a5cff"/>
+        <path d="M22 5 26 7.3 22 9.6 18 7.3Z" fill="#ff8bd1"/>
+      </svg>
+      <span>Gitropolis</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#demo">See it in action</a>
+      <a href="online.html">Try online</a>
+      <a href="demo/city.html">Live demo</a>
+      <a class="btn btn-small btn-secondary" href="https://github.com/Feynman-13/gitropolis">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Zero dependencies · Node 18+ · Offline output</p>
+      <h1>Your codebase<br>is a <span class="grad">city.</span><br>Explore it.</h1>
+      <p class="lede">Gitropolis turns a Git repository into a living isometric city in a
+        <strong>single self-contained HTML file</strong>. Files become buildings, directories
+        become districts, commits become traffic and growth, and contributors become landmarks.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="online.html">Try the online generator <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="demo/city.html">View the live demo</a>
+      </div>
+      <div class="code-card" style="margin-top:30px">
+        <div class="code-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="code-title">terminal</span>
+          <button class="copy" type="button" data-copy="npx gitropolis . -o city.html --poster city.svg --open">Copy</button>
+        </div>
+        <pre><code><span class="c"># One command. One portable city.</span>
+<span class="f">npx</span> gitropolis . <span class="f">-o</span> city.html <span class="f">--poster</span> city.svg <span class="f">--open</span></code></pre>
+      </div>
+      <p class="micro">No install. No build step. No CDN.</p>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 680 480" role="img" aria-labelledby="city-title city-desc">
+        <title id="city-title">An isometric city built from a repository</title>
+        <desc id="city-desc">Stylized isometric skyline with towers of different heights,
+          roads with animated traffic, and a glowing contributor landmark.</desc>
+        <defs>
+          <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#1b2a4a"/><stop offset="1" stop-color="#0d1730"/></linearGradient>
+          <linearGradient id="topA" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#9ff3ff"/><stop offset="1" stop-color="#6ee7ff"/></linearGradient>
+          <linearGradient id="topB" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+          <radialGradient id="orb"><stop stop-color="#fff"/><stop offset=".4" stop-color="#ff8bd1"/>
+            <stop offset="1" stop-color="#ff8bd1" stop-opacity="0"/></radialGradient>
+          <pattern id="winL" width="14" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(26.5)">
+            <rect x="4" y="5" width="6" height="8" rx="1" fill="#d7f7ff" fill-opacity=".55"/></pattern>
+          <pattern id="winR" width="14" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(-26.5)">
+            <rect x="4" y="5" width="6" height="8" rx="1" fill="#8fd9ff" fill-opacity=".32"/></pattern>
+          <pattern id="winV" width="14" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(26.5)">
+            <rect x="4" y="5" width="6" height="8" rx="1" fill="#e4dcff" fill-opacity=".5"/></pattern>
+          <pattern id="winVL" width="14" height="18" patternUnits="userSpaceOnUse" patternTransform="skewY(-26.5)">
+            <rect x="4" y="5" width="6" height="8" rx="1" fill="#b6a8f7" fill-opacity=".3"/></pattern>
+        </defs>
+
+        <!-- ground plane -->
+        <path d="M340 120 660 300 340 480 20 300Z" fill="url(#ground)" stroke="#2f4a7a" stroke-width="2"/>
+        <g fill="none" stroke="#3a5590" stroke-opacity=".45" stroke-width="1">
+          <path d="M180 210 500 390M260 165 580 345M100 255 420 435"/>
+          <path d="M500 210 180 390M580 255 260 435M420 165 100 345"/>
+        </g>
+        <!-- roads with traffic -->
+        <g fill="none" stroke-linecap="round">
+          <path class="traffic" d="M180 210 500 390" stroke="#6ee7ff" stroke-width="3"
+            stroke-dasharray="4 12" stroke-opacity=".9"/>
+          <path class="traffic slow" d="M500 210 180 390" stroke="#ff8bd1" stroke-width="2.5"
+            stroke-dasharray="3 14" stroke-opacity=".8"/>
+        </g>
+
+        <!-- back-left block -->
+        <g>
+          <path d="M155 195 185 210 185 265 155 250Z" fill="#3b5b96"/>
+          <path d="M185 210 215 195 215 250 185 265Z" fill="#2d4780"/>
+          <path d="M155 195 185 180 215 195 185 210Z" fill="url(#topA)" opacity=".75"/>
+        </g>
+        <!-- back-right block -->
+        <g>
+          <path d="M466 195 500 212 500 282 466 265Z" fill="#4c4a93"/>
+          <path d="M500 212 534 195 534 265 500 282Z" fill="#3a3879"/>
+          <path d="M466 195 500 178 534 195 500 212Z" fill="url(#topB)" opacity=".8"/>
+        </g>
+
+        <!-- tall left tower -->
+        <g>
+          <path d="M202 180 250 204 250 354 202 330Z" fill="#3e66b2"/>
+          <path d="M202 180 250 204 250 354 202 330Z" fill="url(#winL)"/>
+          <path d="M250 204 298 180 298 330 250 354Z" fill="#2f4f95"/>
+          <path d="M250 204 298 180 298 330 250 354Z" fill="url(#winR)"/>
+          <path d="M202 180 250 156 298 180 250 204Z" fill="url(#topA)"/>
+        </g>
+        <!-- tallest central tower -->
+        <g>
+          <path d="M298 100 350 126 350 326 298 300Z" fill="#5a54a8"/>
+          <path d="M298 100 350 126 350 326 298 300Z" fill="url(#winV)"/>
+          <path d="M350 126 402 100 402 300 350 326Z" fill="#443f8c"/>
+          <path d="M350 126 402 100 402 300 350 326Z" fill="url(#winVL)"/>
+          <path d="M298 100 350 74 402 100 350 126Z" fill="url(#topB)"/>
+        </g>
+        <!-- right tower -->
+        <g>
+          <path d="M411 210 455 232 455 352 411 330Z" fill="#3f6aa8"/>
+          <path d="M411 210 455 232 455 352 411 330Z" fill="url(#winL)"/>
+          <path d="M455 232 499 210 499 330 455 352Z" fill="#2f518c"/>
+          <path d="M455 232 499 210 499 330 455 352Z" fill="url(#winR)"/>
+          <path d="M411 210 455 188 499 210 455 232Z" fill="url(#topA)"/>
+        </g>
+        <!-- front-left block -->
+        <g>
+          <path d="M129 300 165 318 165 398 129 380Z" fill="#476aa6"/>
+          <path d="M165 318 201 300 201 380 165 398Z" fill="#36548d"/>
+          <path d="M129 300 165 282 201 300 165 318Z" fill="url(#topA)" opacity=".8"/>
+        </g>
+        <!-- front-center block -->
+        <g>
+          <path d="M230 340 270 360 270 420 230 400Z" fill="#4a5598"/>
+          <path d="M270 360 310 340 310 400 270 420Z" fill="#39447f"/>
+          <path d="M230 340 270 320 310 340 270 360Z" fill="url(#topB)" opacity=".85"/>
+        </g>
+        <!-- front-right block -->
+        <g>
+          <path d="M338 315 380 336 380 431 338 410Z" fill="#4d6bab"/>
+          <path d="M338 315 380 336 380 431 338 410Z" fill="url(#winL)"/>
+          <path d="M380 336 422 315 422 410 380 431Z" fill="#3b5591"/>
+          <path d="M380 336 422 315 422 410 380 431Z" fill="url(#winR)"/>
+          <path d="M338 315 380 294 422 315 380 336Z" fill="url(#topA)"/>
+        </g>
+
+        <!-- contributor landmark -->
+        <circle cx="350" cy="52" r="26" fill="url(#orb)" opacity=".85"/>
+        <circle cx="350" cy="52" r="7" fill="#ffd9ef"/>
+        <path d="M350 59 358 74 342 74Z" fill="#ff8bd1" opacity=".7"/>
+        <!-- district labels -->
+        <g font-family="ui-monospace,monospace" font-size="11" fill="#bcd0f5" opacity=".85">
+          <text x="204" y="372">src/</text>
+          <text x="404" y="292">lib/</text>
+          <text x="332" y="444">docs/</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What you get</p>
+        <h2>A different way to read a repository</h2>
+        <p class="muted">No configuration ceremony. Point Gitropolis at a local Git repository and
+          it draws the shape of the code — structure, activity, and people — in one view.</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 22 8 12 14 2 8Z"/><path d="M2 8v8l10 6 10-6V8"/><path d="M12 14v8"/>
+            </svg>
+          </div>
+          <h3>One file, fully offline</h3>
+          <p>CSS, JavaScript, and data are inlined into a single HTML report. Open it anywhere,
+            share it as-is, and explore with no server and no network connection.</p>
+        </article>
+        <article class="feature violet">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V10l6-4v14"/><path d="M10 20V4l6 3v13"/><path d="M16 20V9l4 2v9"/>
+              <path d="M2 20h20"/>
+            </svg>
+          </div>
+          <h3>Structure you can read</h3>
+          <p>Building height follows lines of code and color follows language. Directories become
+            districts; documentation and asset folders become parks. The layout is deterministic.</p>
+        </article>
+        <article class="feature">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+              <path d="M5 18h3l2-3M14 15l2 3h3"/>
+            </svg>
+          </div>
+          <h3>History in motion</h3>
+          <p>Animated traffic follows commit activity, and a time slider grows the city commit by
+            commit so you can watch a project take shape from its first changes.</p>
+        </article>
+        <article class="feature pink">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9Z"/>
+            </svg>
+          </div>
+          <h3>People and places</h3>
+          <p>Top contributors become landmarks. Drag to pan, scroll to zoom, hover for tooltips,
+            search for a file, focus a district, or sit back and take the auto tour.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="from-code">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">From the CLI or from code</p>
+        <h2>Fits your workflow</h2>
+        <p class="muted" style="margin-top:14px">Use the one-line command, or call the exported
+          building blocks from a Node script. The city object follows a versioned data contract,
+          so you can inspect, transform, or render it yourself.</p>
+        <p class="muted">There is also a GitHub Action and a browser page for public GitHub
+          repositories — no local clone required for the latter.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/Feynman-13/gitropolis#readme">Read the docs ↗</a>
+      </div>
+      <div class="code-card" style="max-width:none">
+        <div class="code-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="code-title">generate.js</span>
+          <button class="copy" type="button" data-copy="const { collectGitData, layout, renderHtml } = require('gitropolis');
+const city = layout(collectGitData('.'));
+require('fs').writeFileSync('city.html', renderHtml(city));">Copy</button>
+        </div>
+        <pre><code><span class="k">const</span> { collectGitData, layout, renderHtml } =
+  <span class="f">require</span>(<span class="s">'gitropolis'</span>);
+
+<span class="k">const</span> city = <span class="f">layout</span>(
+  <span class="f">collectGitData</span>(<span class="s">'.'</span>)
+);
+
+<span class="f">require</span>(<span class="s">'fs'</span>)
+  .<span class="f">writeFileSync</span>(<span class="s">'city.html'</span>, <span class="f">renderHtml</span>(city));</code></pre>
+      </div>
+    </div>
+  </section>
+  <section id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">See it in action</p>
+        <h2>Explore a real city, right here</h2>
+        <p class="muted">This is a pre-generated Gitropolis report embedded below. Drag to pan,
+          scroll to zoom, hover a building, click for details, and try the time slider.</p>
+      </div>
+      <div class="frame">
+        <div class="frame-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span>city.html — self-contained, offline-ready</span>
+          <span class="live">● live embed</span>
+        </div>
+        <iframe src="demo/city.html" title="Interactive Gitropolis city demo"
+          loading="lazy" referrerpolicy="no-referrer"></iframe>
+        <div class="frame-note">
+          If the city does not load, <a href="demo/city.html">open the demo in a new tab</a>.
+          Some browsers restrict embedded local files; the standalone page always works offline.
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="online.html">Build a city from a public repo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-secondary" href="https://github.com/Feynman-13/gitropolis">Get the CLI on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong style="color:var(--text)">Gitropolis</strong> — your codebase is a city. Explore it.
+        <div style="margin-top:6px">MIT licensed © 2026 Feynman-13.</div>
+      </div>
+      <nav class="foot-links" aria-label="Footer navigation">
+        <a href="https://github.com/Feynman-13/gitropolis">GitHub</a>
+        <a href="online.html">Online generator</a>
+        <a href="demo/city.html">Demo</a>
+        <a href="../CONTRIBUTING.md">Contributing</a>
+        <a href="../SECURITY.md">Security</a>
+        <a href="../LICENSE">License</a>
+      </nav>
+    </div>
+    <p class="honest">
+      Honest notes: this page has no trackers, ads, fonts, frameworks, or CDN requests — everything
+      you see is inline HTML, CSS, JavaScript, and SVG, and it works offline. CLI lines of code are
+      counted from the working tree; the browser generator estimates lines of code from GitHub API
+      blob sizes and has no local clone or per-line history. We do not display star counts, user
+      counts, or endorsements we cannot verify.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  document.querySelectorAll('.copy').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var text = button.getAttribute('data-copy') || '';
+      function done(ok) {
+        var old = button.textContent;
+        button.textContent = ok ? 'Copied' : 'Select manually';
+        window.setTimeout(function () { button.textContent = old; }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        try {
+          var area = document.createElement('textarea');
+          area.value = text;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(area);
+          done(ok);
+        } catch (error) { done(false); }
+      }
+    });
+  });
+}());
+</script>
+</body>
+</html>

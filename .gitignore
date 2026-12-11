@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Generated reports (root level only; the committed demo/city.html is intentionally tracked)
+/city.html
+/poster.svg
+/data.json
+/*.city.html
+/*.poster.svg
+
+# Temporary directories and scratch output
+.tmp/
+tmp/
+temp/
+scratch/
+out/
+
+# Logs, editor and OS noise
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

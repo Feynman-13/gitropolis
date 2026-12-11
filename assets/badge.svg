@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="20" viewBox="0 0 214 20" role="img" aria-labelledby="badgeTitle badgeDesc">
+  <title id="badgeTitle">city by Gitropolis</title>
+  <desc id="badgeDesc">Shields-style badge reading city by Gitropolis.</desc>
+  <defs>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect width="214" height="20" rx="3" fill="#38e8ff"/>
+  <path d="M0 3 A3 3 0 0 1 3 0 H80 V20 H3 A3 3 0 0 1 0 17 Z" fill="#3a4368"/>
+  <rect width="214" height="20" rx="3" fill="url(#gloss)"/>
+  <rect x="79" width="1" height="20" fill="#0b1026" opacity="0.25"/>
+  <g font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" text-anchor="middle">
+    <text x="40" y="14" fill="#ffffff">city by</text>
+    <text x="147" y="14" fill="#0b1026" font-weight="bold">Gitropolis</text>
+  </g>
+</svg>

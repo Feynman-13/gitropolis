@@ -1,0 +1,81 @@
+name: Gitropolis City Generator
+description: Turn a Git repository into a single, self-contained isometric city HTML report.
+author: Feynman-13
+
+branding:
+  icon: map
+  color: purple
+
+inputs:
+  repo-path:
+    description: Path to the repository to analyze (check it out with fetch-depth: 0 first).
+    required: false
+    default: '.'
+  output:
+    description: Path of the generated HTML report.
+    required: false
+    default: 'city.html'
+  poster:
+    description: Optional path for a generated SVG poster; omit to skip it.
+    required: false
+    default: ''
+  json:
+    description: Optional path for the generated stats JSON; omit to skip it.
+    required: false
+    default: ''
+  theme:
+    description: City theme, either day or night.
+    required: false
+    default: 'day'
+  max-buildings:
+    description: Maximum number of buildings to draw.
+    required: false
+    default: '1200'
+  since:
+    description: Only include commits on or after this date; omit for full history.
+    required: false
+    default: ''
+
+outputs:
+  report:
+    description: Path to the generated HTML report.
+    value: ${{ steps.generate.outputs.report }}
+  poster:
+    description: Path to the generated SVG poster, or empty when not requested.
+    value: ${{ steps.generate.outputs.poster }}
+  json:
+    description: Path to the generated stats JSON, or empty when not requested.
+    value: ${{ steps.generate.outputs.json }}
+
+runs:
+  using: composite
+  steps:
+    - name: Generate city
+      id: generate
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        args=("${{ inputs.repo-path }}" "-o" "${{ inputs.output }}" \
+              "--theme" "${{ inputs.theme }}" \
+              "--max-buildings" "${{ inputs.max-buildings }}")
+
+        poster="${{ inputs.poster }}"
+        stats_json="${{ inputs.json }}"
+        since="${{ inputs.since }}"
+
+        if [ -n "$poster" ]; then
+          args+=("--poster" "$poster")
+        fi
+        if [ -n "$stats_json" ]; then
+          args+=("--json" "$stats_json")
+        fi
+        if [ -n "$since" ]; then
+          args+=("--since" "$since")
+        fi
+
+        node "${{ github.action_path }}/bin/gitropolis.js" "${args[@]}"
+
+        echo "report=${{ inputs.output }}" >> "$GITHUB_OUTPUT"
+        echo "poster=$poster" >> "$GITHUB_OUTPUT"
+        echo "json=$stats_json" >> "$GITHUB_OUTPUT"

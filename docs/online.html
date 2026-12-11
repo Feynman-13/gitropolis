@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn any public GitHub repository into a living isometric city — no clone, no backend, no build step. Built with Gitropolis.">
+<meta name="color-scheme" content="dark">
+<title>Gitropolis Online — Your codebase is a city. Explore it.</title>
+<style>
+  :root{
+    --bg:#0b1026; --bg2:#111a3a; --panel:rgba(255,255,255,.05);
+    --panel2:rgba(255,255,255,.085); --line:rgba(160,190,255,.18);
+    --text:#eef3ff; --muted:#adbbd6; --cyan:#38e8ff; --amber:#ffcc66;
+    --magenta:#ff6ec7; --ok:#8ef0bd; --err:#ff8b9c; --radius:16px;
+    --shadow:0 22px 60px rgba(0,0,0,.45);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--sans); color:var(--text); background:var(--bg);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 520px at 78% -8%,rgba(56,232,255,.15),transparent 60%),
+      radial-gradient(760px 520px at 8% 18%,rgba(255,110,199,.11),transparent 62%),
+      linear-gradient(180deg,#0b1026 0%,#0d1430 45%,#0b1026 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--cyan); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono)}
+  :focus-visible{outline:3px solid var(--cyan); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--cyan); color:#06121f;
+    padding:10px 16px; z-index:99; border-radius:0 0 10px 0; font-weight:700}
+  .skip:focus{left:0}
+  .wrap{width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+  .eyebrow{font:700 12px/1.4 var(--mono); letter-spacing:.16em; text-transform:uppercase;
+    color:var(--cyan); margin:0 0 12px}
+  h1,h2,h3{line-height:1.15; letter-spacing:-.02em; margin:0}
+  h1{font-size:clamp(2.1rem,5vw,3.5rem); font-weight:800}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem); font-weight:780}
+  h3{font-size:1.1rem; font-weight:700}
+  p{margin:0 0 1em}
+  .muted{color:var(--muted)}
+  .grad{background:linear-gradient(100deg,var(--cyan),var(--amber) 55%,var(--magenta));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* Header */
+  header{border-bottom:1px solid var(--line); background:rgba(11,16,38,.72);
+    backdrop-filter:blur(12px); position:relative; z-index:5}
+  .nav{display:flex; align-items:center; gap:20px; min-height:68px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem;
+    color:var(--text); letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:30px; height:30px; flex:none}
+  .nav-links{display:flex; gap:20px; margin-left:auto; align-items:center; flex-wrap:wrap}
+  .nav-links a{color:var(--muted); font-size:.94rem; font-weight:600}
+  .nav-links a:hover{color:var(--text); text-decoration:none}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    padding:11px 18px; border-radius:11px; font-weight:700; font-size:.95rem;
+    border:1px solid transparent; line-height:1.2; text-decoration:none; cursor:pointer;
+    transition:transform .16s ease,border-color .16s ease,background .16s ease}
+  .btn:hover{text-decoration:none; transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(100deg,var(--cyan),var(--amber));
+    color:#08122a; box-shadow:0 8px 24px rgba(56,232,255,.22)}
+  .btn-secondary{border-color:var(--line); background:var(--panel); color:var(--text)}
+  .btn-secondary:hover{border-color:var(--cyan); background:var(--panel2)}
+  .btn-small{padding:8px 14px; font-size:.86rem}
+  .btn:disabled{opacity:.6; cursor:wait; transform:none}
+
+  /* Intro */
+  .intro{padding:58px 0 30px}
+  .intro h1{margin-bottom:16px}
+  .lede{font-size:clamp(1.02rem,1.6vw,1.16rem); max-width:44em}
+  .lede code{color:var(--amber); background:var(--panel); padding:1px 6px; border-radius:6px; font-size:.92em}
+
+  /* Builder form */
+  .builder{padding-bottom:40px}
+  .build-form{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow)}
+  .build-form label{display:block; font-weight:700; margin-bottom:10px}
+  .field-row{display:flex; align-items:stretch; gap:10px; flex-wrap:wrap}
+  .input-prefix{display:flex; align-items:center; padding:0 2px 0 14px; border:1px solid var(--line);
+    border-right:0; border-radius:11px 0 0 11px; background:rgba(0,0,0,.22);
+    color:var(--muted); font:500 .9rem var(--mono)}
+  #repoInput{flex:1 1 320px; min-width:0; padding:12px 14px; color:var(--text);
+    background:rgba(0,0,0,.22); border:1px solid var(--line); border-left:0;
+    border-radius:0 11px 11px 0; font:500 .96rem var(--mono)}
+  #repoInput::placeholder{color:#7d8aa8}
+  #repoInput:focus{outline:none; border-color:var(--cyan); box-shadow:0 0 0 3px rgba(56,232,255,.16)}
+  .spinner{display:none; width:14px; height:14px; border:2px solid rgba(8,18,42,.35);
+    border-top-color:#08122a; border-radius:50%; animation:spin .7s linear infinite}
+  .loading .spinner{display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .field-help{font-size:.85rem; color:var(--muted); margin:14px 0 8px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{background:var(--panel2); border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:6px 13px; font:600 .82rem var(--mono); cursor:pointer;
+    transition:border-color .16s ease,color .16s ease}
+  .chip:hover{border-color:var(--cyan); color:var(--text)}
+  .status{margin-top:16px; padding:12px 16px; border-radius:11px; font-size:.92rem;
+    border:1px solid var(--line); background:var(--panel)}
+  .status.ok{border-color:rgba(142,240,189,.45); color:var(--ok); background:rgba(142,240,189,.07)}
+  .status.error{border-color:rgba(255,139,156,.45); color:var(--err); background:rgba(255,139,156,.07)}
+  .status.info{color:var(--muted)}
+  /* City stage and controls */
+  .controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .summary{color:var(--muted); font:500 .82rem var(--mono); margin-left:auto}
+  .stage{margin-top:16px; border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); background:#0d1426}
+  .frame-bar{display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid var(--line); font:600 .8rem var(--mono); color:var(--muted)}
+  .frame-bar .live{margin-left:auto; color:var(--ok); font-size:.78rem}
+  .dot{width:10px; height:10px; border-radius:50%; background:#ff6b81; flex:none}
+  .dot:nth-child(2){background:var(--amber)} .dot:nth-child(3){background:var(--ok)}
+  .city-canvas{height:min(70vh,620px); min-height:420px; position:relative;
+    background:radial-gradient(700px 380px at 50% 20%,#16224a,#0b1224 75%)}
+  .micro{margin:12px 0 0; font:500 .82rem/1.6 var(--mono); color:var(--muted)}
+
+  /* CLI callout */
+  .cli{padding:44px 0; border-top:1px solid var(--line);
+    display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
+  .cli-copy p{max-width:34em}
+  .code-card{background:linear-gradient(180deg,rgba(17,26,58,.92),rgba(11,17,34,.92));
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow); max-width:34em}
+  .code-bar{display:flex; align-items:center; gap:7px; padding:12px 15px;
+    border-bottom:1px solid var(--line); background:rgba(255,255,255,.025)}
+  .code-title{margin-left:8px; font:600 .78rem var(--mono); color:var(--muted)}
+  .copy{margin-left:auto; border:1px solid var(--line); background:var(--panel);
+    color:var(--muted); border-radius:8px; padding:5px 10px; font:600 .76rem var(--mono);
+    cursor:pointer}
+  .copy:hover{color:var(--text); border-color:var(--cyan)}
+  pre{margin:0; padding:18px; overflow:auto; font:500 .86rem/1.75 var(--mono);
+    color:#dbe7ff; tab-size:2}
+  .c{color:#7f92b5} .f{color:var(--cyan)}
+
+  /* Honest notes and footer */
+  .honest{border-top:1px solid var(--line); padding:30px 0 44px; max-width:56em}
+  .honest h3{margin-bottom:10px}
+  .honest p{color:var(--muted); font-size:.92rem; line-height:1.75}
+  .honest strong{color:var(--text); font-weight:650}
+  footer{border-top:1px solid var(--line); padding:32px 0 42px; color:var(--muted); font-size:.9rem}
+  .foot-grid{display:flex; gap:24px; justify-content:space-between; flex-wrap:wrap}
+  .foot-links{display:flex; gap:18px; flex-wrap:wrap}
+
+  @media (max-width:820px){
+    .cli{grid-template-columns:1fr; gap:22px}
+    .code-card{max-width:none}
+  }
+  @media (max-width:620px){
+    .nav{min-height:auto; padding:12px 0; gap:12px}
+    .nav-links{width:100%; margin-left:0; gap:14px}
+    .intro{padding-top:40px}
+    .summary{margin-left:0; width:100%}
+    .city-canvas{min-height:360px; height:58vh}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .spinner{animation:none}
+    .btn,.chip{transition:none}
+    .btn:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Gitropolis home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bgmark" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#38e8ff"/><stop offset="1" stop-color="#ffcc66"/></linearGradient></defs>
+        <path d="M16 2 30 10 16 18 2 10Z" fill="url(#bgmark)"/>
+        <path d="M2 10 16 18 16 30 2 22Z" fill="#4f7cff"/>
+        <path d="M30 10 16 18 16 30 30 22Z" fill="#7a5cff"/>
+        <path d="M22 5 26 7.3 22 9.6 18 7.3Z" fill="#ff6ec7"/>
+      </svg>
+      <span>Gitropolis</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="online.html" aria-current="page">Online generator</a>
+      <a href="demo/city.html">Live demo</a>
+      <a class="btn btn-small btn-secondary" href="https://github.com/Feynman-13/gitropolis">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Browser generator · public GitHub repositories</p>
+      <h1 id="page-title">Turn a public repo into a <span class="grad">city.</span></h1>
+      <p class="lede muted">Paste an <code>owner/repo</code> and Gitropolis reads GitHub's public metadata to draw files as buildings, directories as districts, commits as traffic, and contributors as landmarks. No clone, no backend, no build step.</p>
+    </section>
+
+    <section class="builder" aria-labelledby="build-title">
+      <form id="buildForm" class="build-form" novalidate>
+        <label id="build-title" for="repoInput">GitHub repository</label>
+        <div class="field-row">
+          <span class="input-prefix" aria-hidden="true">github.com/</span>
+          <input id="repoInput" name="repo" type="text" inputmode="url" autocomplete="off"
+                 spellcheck="false" placeholder="owner/repo" aria-describedby="repoHelp" required>
+          <button id="buildBtn" class="btn btn-primary" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="buildBtnText">Build my city</span>
+          </button>
+        </div>
+        <p id="repoHelp" class="field-help">Try an example:</p>
+        <div class="chips" aria-label="Example repositories">
+          <button type="button" class="chip" data-repo="facebook/react">facebook/react</button>
+          <button type="button" class="chip" data-repo="vercel/next.js">vercel/next.js</button>
+          <button type="button" class="chip" data-repo="torvalds/linux">torvalds/linux</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <div id="controls" class="controls" hidden>
+        <button id="replayBtn" class="btn btn-secondary btn-small" type="button">↻ Replay growth</button>
+        <button id="themeBtn" class="btn btn-secondary btn-small" type="button">☀ Day theme</button>
+        <button id="shareBtn" class="btn btn-secondary btn-small" type="button">⧉ Copy share link</button>
+        <span id="citySummary" class="summary"></span>
+      </div>
+
+      <div id="stage" class="stage" hidden>
+        <div class="frame-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span id="stageTitle">city</span>
+          <span class="live">● live city</span>
+        </div>
+        <div id="city" class="city-canvas"></div>
+      </div>
+      <p id="treeNote" class="micro" hidden></p>
+    </section>
+
+    <section class="cli" aria-labelledby="cli-title">
+      <div class="cli-copy">
+        <p class="eyebrow">Want the full picture?</p>
+        <h2 id="cli-title">Open the local CLI</h2>
+        <p class="muted">Exact lines of code, real commit history, and a fully offline HTML file. Install once, then point it at any repository you have checked out.</p>
+        <a class="btn btn-secondary btn-small" href="https://github.com/Feynman-13/gitropolis#readme">Read the README on GitHub ↗</a>
+      </div>
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="code-title">terminal</span>
+          <button class="copy" type="button" data-copy="npm i -g gitropolis &amp;&amp; gitropolis . -o city.html --open">Copy</button>
+        </div>
+        <pre><code>npm i -g gitropolis <span class="c">&amp;&amp;</span> gitropolis . <span class="f">-o</span> city.html <span class="f">--open</span></code></pre>
+      </div>
+    </section>
+
+    <section class="honest" aria-labelledby="honest-title">
+      <h3 id="honest-title">Honest notes about browser mode</h3>
+      <p>Browser mode uses GitHub's public REST API metadata, not a local clone. Lines of code are <strong>estimated</strong> as blob size ÷ 35; binary files and blobs larger than 2 MB are skipped, and at most 1200 files are drawn. Participation weeks stand in for a real commit timeline. Per-line history and hotspots are not available here — use the local CLI for exact data.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <strong style="color:var(--text)">Gitropolis</strong> — your codebase is a city. Explore it.
+      <div style="margin-top:6px">MIT licensed © 2026 Feynman-13.</div>
+    </div>
+    <nav class="foot-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="online.html">Online generator</a>
+      <a href="demo/city.html">Demo</a>
+      <a href="https://github.com/Feynman-13/gitropolis">GitHub</a>
+      <a href="https://github.com/Feynman-13/gitropolis#readme">README</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="city-engine.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // Configuration. Every number here is deliberately honest and deterministic:
+  // the browser only has GitHub's REST metadata, never a local clone.
+  // ---------------------------------------------------------------------------
+  var API = 'https://api.github.com/repos/';
+  var MAX_BUILDINGS = 1200;
+  var MAX_BLOB_BYTES = 2 * 1024 * 1024; // 2 MB — skip large blobs
+  var WEEKS = 52;                       // participation endpoint returns 52 weeks
+  var REPLAY_MS = 8000;                 // ~8 second growth animation
+
+  // Conservative owner/repo validation: owners are alphanumeric + dashes,
+  // repo names additionally allow dots, dashes and underscores.
+  var REPO_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}\/[A-Za-z0-9._-]{1,100}$/;
+
+  // Extension -> language (the mapping documented for the online page).
+  var EXT_LANG = {
+    js: 'JavaScript', jsx: 'JavaScript', mjs: 'JavaScript', cjs: 'JavaScript',
+    ts: 'TypeScript', tsx: 'TypeScript',
+    py: 'Python', go: 'Go', rs: 'Rust', rb: 'Ruby', java: 'Java',
+    c: 'C', cpp: 'C++', cc: 'C++', cxx: 'C++', h: 'C', hpp: 'C++', hh: 'C++', hxx: 'C++',
+    css: 'CSS', scss: 'CSS', less: 'CSS', html: 'HTML', htm: 'HTML',
+    vue: 'Vue', svelte: 'Svelte',
+    md: 'Markdown', markdown: 'Markdown', json: 'JSON', yaml: 'YAML', yml: 'YAML',
+    sh: 'Shell', bash: 'Shell', sql: 'SQL', php: 'PHP', swift: 'Swift',
+    kt: 'Kotlin', kts: 'Kotlin'
+  };
+
+  // Linguist-like colours, used for buildings and the language palette.
+  var LANG_COLOR = {
+    JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5', Go: '#00ADD8',
+    Rust: '#dea584', Ruby: '#701516', Java: '#b07219', C: '#8b9bb4', 'C++': '#f34b7d',
+    CSS: '#563d7c', HTML: '#e34c26', Vue: '#41b883', Svelte: '#ff3e00',
+    Markdown: '#083fa1', JSON: '#8a94a6', YAML: '#cb171e', Shell: '#89e051',
+    SQL: '#e38c00', PHP: '#4F5D95', Swift: '#F05138', Kotlin: '#A97BFF'
+  };
+  var FALLBACK_LANG_COLOR = '#38e8ff';
+  var DISTRICT_COLORS = ['#38e8ff', '#ffcc66', '#ff6ec7', '#7c9cff', '#8ef0bd', '#c39bff', '#ff9f6e', '#5fd7c4'];
+
+  // Obvious non-source blobs: images, archives, fonts, media, binaries, lockfiles.
+  var BINARY_EXT = {
+    png: 1, jpg: 1, jpeg: 1, gif: 1, bmp: 1, ico: 1, webp: 1, avif: 1, pdf: 1,
+    zip: 1, gz: 1, tar: 1, tgz: 1, rar: 1, '7z': 1, woff: 1, woff2: 1, ttf: 1,
+    eot: 1, otf: 1, mp3: 1, mp4: 1, wav: 1, mov: 1, avi: 1, wasm: 1, class: 1,
+    jar: 1, exe: 1, dll: 1, so: 1, dylib: 1, o: 1, a: 1, lock: 1, bin: 1, dat: 1
+  };
+  var PARK_RE = /^(docs?|assets?|images?|img|static|media)$/i;
+
+  // ---------------------------------------------------------------------------
+  // Small helpers
+  // ---------------------------------------------------------------------------
+  function FriendlyError(message) {
+    this.name = 'FriendlyError';
+    this.message = message;
+  }
+  FriendlyError.prototype = Object.create(Error.prototype);
+  FriendlyError.prototype.constructor = FriendlyError;
+
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+
+  // FNV-1a: stable across runs so a given path always maps to the same building.
+  function hashString(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function hex7(n) { return ('0000000' + (n >>> 0).toString(16)).slice(-7); }
+
+  function extOf(path) {
+    var name = path.split('/').pop();
+    var dot = name.lastIndexOf('.');
+    return dot > 0 ? name.slice(dot + 1).toLowerCase() : '';
+  }
+
+  // Clipboard with a legacy fallback (no innerHTML, no user data as markup).
+  function copyText(text, done) {
+    function fallback() {
+      try {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(area);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // DOM references
+  // ---------------------------------------------------------------------------
+  var form = document.getElementById('buildForm');
+  var input = document.getElementById('repoInput');
+  var buildBtn = document.getElementById('buildBtn');
+  var buildBtnText = document.getElementById('buildBtnText');
+  var statusEl = document.getElementById('status');
+  var controls = document.getElementById('controls');
+  var stage = document.getElementById('stage');
+  var cityEl = document.getElementById('city');
+  var stageTitle = document.getElementById('stageTitle');
+  var citySummary = document.getElementById('citySummary');
+  var treeNote = document.getElementById('treeNote');
+  var replayBtn = document.getElementById('replayBtn');
+  var themeBtn = document.getElementById('themeBtn');
+  var shareBtn = document.getElementById('shareBtn');
+
+  var currentAbort = null;
+  var requestId = 0;
+  var controller = null;
+  var currentTheme = 'night';
+  var currentRepo = '';
+  var replayFrame = null;
+  // ---------------------------------------------------------------------------
+  // UI state
+  // ---------------------------------------------------------------------------
+  function setStatus(message, kind) {
+    statusEl.textContent = message;              // textContent: never inject markup
+    statusEl.className = 'status' + (kind ? ' ' + kind : '');
+    statusEl.hidden = false;
+  }
+
+  function setLoading(on) {
+    buildBtn.disabled = on;
+    buildBtn.classList.toggle('loading', on);
+    buildBtnText.textContent = on ? 'Building…' : 'Build my city';
+    input.disabled = on;
+  }
+
+  function parseRepo(value) {
+    var s = String(value || '').trim()
+      .replace(/^https?:\/\/github\.com\//i, '')
+      .replace(/\/+$/, '')
+      .replace(/\.git$/i, '');
+    if (!REPO_RE.test(s)) return null;
+    var parts = s.split('/');
+    return { owner: parts[0], repo: parts[1] };
+  }
+
+  function updateShareUrl(owner, repo) {
+    try {
+      var u = new URL(window.location.href);
+      u.search = '';
+      u.hash = '';
+      u.searchParams.set('repo', owner + '/' + repo);
+      window.history.replaceState(null, '', u.toString());
+    } catch (e) { /* file:// or restricted history — harmless */ }
+  }
+
+  // ---------------------------------------------------------------------------
+  // GitHub REST access. Only the five documented endpoints are used, without a
+  // token. 202 (stats still computing) and optional-endpoint failures degrade to
+  // empty data instead of breaking the whole build.
+  // ---------------------------------------------------------------------------
+  function fetchJSON(url, signal) {
+    return fetch(url, {
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      },
+      signal: signal
+    }).then(function (res) {
+      if (res.status === 202) return { __pending: true };
+      if (!res.ok) {
+        var remaining = res.headers.get('x-ratelimit-remaining');
+        if (res.status === 404) {
+          throw new FriendlyError('Repository not found (404). Check the spelling — only public repositories work here.');
+        }
+        if (res.status === 403 && remaining === '0') {
+          throw new FriendlyError('GitHub API rate limit reached (60 requests/hour without a token). Please try again later.');
+        }
+        if (res.status === 403) {
+          throw new FriendlyError('GitHub refused this request (403). The repository may be private or blocked.');
+        }
+        if (res.status === 429) {
+          throw new FriendlyError('Too many requests (429). Wait a moment and try again.');
+        }
+        throw new FriendlyError('GitHub API returned status ' + res.status + '.');
+      }
+      return res.json().catch(function () {
+        throw new FriendlyError('GitHub returned a response that could not be read.');
+      });
+    }).catch(function (err) {
+      if (err instanceof FriendlyError || (err && err.name === 'AbortError')) throw err;
+      throw new FriendlyError('Network error while contacting GitHub. Check your connection and try again.');
+    });
+  }
+
+  function optionalJSON(promise, fallback) {
+    return Promise.resolve(promise).then(function (value) {
+      return (value && value.__pending) ? fallback : value;
+    }, function (err) {
+      if (err && err.name === 'AbortError') throw err;
+      return fallback;
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Load pipeline. Each new submission aborts the previous one; a request id
+  // makes sure a late response from a stale request can never render.
+  // ---------------------------------------------------------------------------
+  function loadRepo(owner, repo) {
+    var id = ++requestId;
+    if (currentAbort) currentAbort.abort();
+    var abortController = new AbortController();
+    currentAbort = abortController;
+    var signal = abortController.signal;
+    var timedOut = false;
+    // A stalled connection must not leave the button spinning forever.
+    var timeoutId = window.setTimeout(function () {
+      timedOut = true;
+      abortController.abort();
+    }, 30000);
+    var base = API + encodeURIComponent(owner) + '/' + encodeURIComponent(repo);
+
+    setLoading(true);
+    setStatus('Fetching repository metadata from GitHub…', 'info');
+
+    fetchJSON(base, signal)
+      .then(function (meta) {
+        if (!meta || !meta.default_branch) {
+          throw new FriendlyError('This repository has no default branch yet, so there is nothing to map.');
+        }
+        setStatus('Reading the repository file tree…', 'info');
+        var treeUrl = base + '/git/trees/' + encodeURIComponent(meta.default_branch) + '?recursive=1';
+        return fetchJSON(treeUrl, signal).then(function (tree) {
+          if (!tree || !Array.isArray(tree.tree)) {
+            throw new FriendlyError('Could not read the repository file tree.');
+          }
+          setStatus('Gathering languages, contributors and activity…', 'info');
+          var pLangs = optionalJSON(fetchJSON(base + '/languages', signal), {});
+          var pContributors = optionalJSON(fetchJSON(base + '/contributors?per_page=10', signal), []);
+          var pParticipation = optionalJSON(fetchJSON(base + '/stats/participation', signal), null);
+          return Promise.all([pLangs, pContributors, pParticipation]).then(function (r) {
+            return {
+              meta: meta, tree: tree,
+              languages: r[0], contributors: r[1], participation: r[2]
+            };
+          });
+        });
+      })
+      .then(function (data) {
+        if (id !== requestId) return;
+        window.clearTimeout(timeoutId);
+        setStatus('Mapping files into districts and buildings…', 'info');
+        var city = buildCity(owner, repo, data.meta, data.tree,
+          data.languages, data.contributors, data.participation);
+        if (id !== requestId) return;
+
+        var ok = renderCity(city);
+        currentRepo = owner + '/' + repo;
+        updateShareUrl(owner, repo);
+
+        var notes = [];
+        if (data.tree.truncated) notes.push('GitHub truncated this file tree; some files are missing.');
+        if (city.repo.files > city.buildings.length) {
+          notes.push('Binary files and blobs over 2 MB are skipped, and at most ' + MAX_BUILDINGS + ' files are drawn.');
+        }
+        if (notes.length) {
+          treeNote.textContent = notes.join(' ');
+          treeNote.hidden = false;
+        } else {
+          treeNote.textContent = '';
+          treeNote.hidden = true;
+        }
+
+        if (ok) {
+          setStatus('City ready — ' + city.buildings.length + ' buildings in ' +
+            city.districts.length + ' districts.', 'ok');
+        }
+        setLoading(false);
+      })
+      .catch(function (err) {
+        if (id !== requestId) return;
+        window.clearTimeout(timeoutId);
+        if (err && err.name === 'AbortError') {
+          if (timedOut) {
+            clearCity();
+            setLoading(false);
+            setStatus('GitHub took too long to respond. Please try again.', 'error');
+          }
+          return; // superseded by a newer submission
+        }
+        clearCity();
+        setLoading(false);
+        setStatus(err && err.message ? err.message : 'Something went wrong while building this city.', 'error');
+      });
+  }
+  // ---------------------------------------------------------------------------
+  // REST data -> the exact version-1 city schema from SPEC.md.
+  // ---------------------------------------------------------------------------
+  function buildCity(owner, repo, meta, tree, langs, contributors, participation) {
+    var generatedAt = new Date().toISOString();
+    var branch = meta.default_branch || 'main';
+
+    // 1. Tree blobs -> pseudo-files. LOC is estimated from size, never counted.
+    var allBlobs = tree.tree.filter(function (node) { return node.type === 'blob'; });
+    var usable = allBlobs.filter(function (node) {
+      var size = node.size || 0;
+      return size <= MAX_BLOB_BYTES && !BINARY_EXT[extOf(node.path)];
+    }).map(function (node) {
+      return {
+        path: node.path,
+        loc: Math.max(0, Math.round((node.size || 0) / 35))
+      };
+    });
+    usable.sort(function (a, b) {
+      return b.loc - a.loc || a.path.localeCompare(b.path);
+    });
+    if (usable.length > MAX_BUILDINGS) usable = usable.slice(0, MAX_BUILDINGS);
+
+    // 2. Group by first path segment; root files go to district "root".
+    var groups = {};
+    usable.forEach(function (file) {
+      var seg = file.path.indexOf('/') === -1 ? 'root' : file.path.split('/')[0];
+      (groups[seg] || (groups[seg] = [])).push(file);
+    });
+    var districtDefs = Object.keys(groups).map(function (name) {
+      return { name: name, files: groups[name] };
+    }).sort(function (a, b) {
+      return b.files.length - a.files.length || a.name.localeCompare(b.name);
+    });
+
+    // 3. Participation weeks -> a 52-entry timeline with plausible labels.
+    var weeks = (participation && Array.isArray(participation.all)) ? participation.all : [];
+    var totalCommits = weeks.reduce(function (sum, n) { return sum + (Number(n) || 0); }, 0);
+    var names = (Array.isArray(contributors) ? contributors : [])
+      .map(function (c) { return c.login; })
+      .filter(function (name) { return !!name; });
+    if (!names.length) names = ['contributor'];
+
+    var timeline = [];
+    var now = Date.now();
+    for (var w = 0; w < WEEKS; w++) {
+      var weekHash = hashString('week:' + w + ':' + repo);
+      timeline.push({
+        index: w,
+        hash: hex7(weekHash),
+        date: new Date(now - (WEEKS - 1 - w) * 7 * 86400000).toISOString(),
+        author: names[w % names.length],
+        message: 'week ' + (w + 1) + ' activity',
+        filesChanged: Number(weeks[w]) || 0,
+        districtId: districtDefs.length ? districtDefs[w % districtDefs.length].name : 'root'
+      });
+    }
+
+    // 4. Lay districts out on a grid with 2-tile roads between plots.
+    var count = districtDefs.length;
+    var cols = Math.max(1, Math.ceil(Math.sqrt(count)));
+    var rows = Math.max(1, Math.ceil(count / cols));
+    var cellW = 0, cellH = 0;
+    districtDefs.forEach(function (d) {
+      d.inner = Math.max(2, Math.ceil(Math.sqrt(d.files.length)));
+      d.w = d.inner + 2;
+      d.h = d.w;
+      cellW = Math.max(cellW, d.w);
+      cellH = Math.max(cellH, d.h);
+    });
+
+    var maxLoc = 1;
+    usable.forEach(function (file) { if (file.loc > maxLoc) maxLoc = file.loc; });
+
+    var buildings = [];
+    var districts = [];
+    districtDefs.forEach(function (d, di) {
+      var dx = (di % cols) * (cellW + 2);
+      var dy = Math.floor(di / cols) * (cellH + 2);
+      var districtLoc = 0;
+      var districtCommits = 0;
+
+      d.files.forEach(function (file, i) {
+        var h = hashString(file.path);
+        var language = EXT_LANG[extOf(file.path)] || 'Other';
+        var first = h % WEEKS;
+        var peak = (h >>> 9) % WEEKS;
+        if (peak < first) peak = first + (peak % Math.max(1, WEEKS - first));
+        peak = Math.min(WEEKS - 1, peak);
+        var commits = 1 + (h % 37);
+        var last = timeline[peak] || timeline[0];
+
+        buildings.push({
+          id: 'b' + (buildings.length + 1),
+          districtId: d.name,
+          path: file.path,
+          name: file.path.split('/').pop(),
+          x: dx + 1 + (i % d.inner),
+          y: dy + 1 + Math.floor(i / d.inner),
+          w: 1, d: 1,
+          height: clamp(Math.round(file.loc / maxLoc * 110), 8, 130),
+          color: LANG_COLOR[language] || FALLBACK_LANG_COLOR,
+          language: language,
+          loc: file.loc,
+          commits: commits,
+          lastCommit: {
+            hash: last.hash, date: last.date,
+            message: last.message, author: last.author
+          },
+          contributors: [names[h % names.length]],
+          firstCommitIndex: first,
+          peakCommitIndex: peak,
+          isLandmark: false
+        });
+        districtLoc += file.loc;
+        districtCommits += commits;
+      });
+
+      districts.push({
+        id: d.name, name: d.name, path: d.name,
+        x: dx, y: dy, w: d.w, h: d.h,
+        fileCount: d.files.length, loc: districtLoc, commitCount: districtCommits,
+        color: DISTRICT_COLORS[di % DISTRICT_COLORS.length]
+      });
+    });
+
+    // 5. Roads: a ring around each plot plus avenues between adjacent plots.
+    var maxCommits = 1;
+    districts.forEach(function (d) { maxCommits = Math.max(maxCommits, d.commitCount); });
+    var roads = [];
+    function addRoad(x1, y1, x2, y2, value) {
+      roads.push({
+        x1: x1, y1: y1, x2: x2, y2: y2,
+        width: 2, traffic: clamp(value, 0.05, 1)
+      });
+    }
+    districts.forEach(function (d) {
+      var t = d.commitCount / maxCommits;
+      addRoad(d.x, d.y, d.x + d.w, d.y, t);
+      addRoad(d.x + d.w, d.y, d.x + d.w, d.y + d.h, t);
+      addRoad(d.x + d.w, d.y + d.h, d.x, d.y + d.h, t);
+      addRoad(d.x, d.y + d.h, d.x, d.y, t);
+    });
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c + 1 < cols; c++) {
+        var a = districts[r * cols + c];
+        var b = districts[r * cols + c + 1];
+        if (a && b) {
+          addRoad(a.x + a.w, a.y + Math.floor(a.h / 2),
+            b.x, b.y + Math.floor(b.h / 2),
+            (a.commitCount + b.commitCount) / (2 * maxCommits));
+        }
+      }
+    }
+
+    // 6. Documentation and asset directories become parks.
+    var parks = [];
+    districts.forEach(function (d) {
+      if (PARK_RE.test(d.name)) parks.push({ x: d.x, y: d.y, w: d.w, h: d.h });
+    });
+
+    // 7. Top three contributors become landmarks at the largest district's centre.
+    var largest = districts.length
+      ? districts.reduce(function (best, d) { return d.fileCount > best.fileCount ? d : best; }, districts[0])
+      : null;
+    var top = (Array.isArray(contributors) ? contributors : []).slice().sort(function (a, b) {
+      return (b.contributions || 0) - (a.contributions || 0);
+    }).slice(0, 3);
+    var landmarks = top.map(function (person, i) {
+      return {
+        id: 'l' + (i + 1),
+        name: person.login || ('Contributor ' + (i + 1)),
+        x: largest ? largest.x + Math.floor(largest.w / 2) : 5 + i * 3,
+        y: largest ? largest.y + Math.floor(largest.h / 2) : 5,
+        height: 55,
+        color: '#ff6ec7',
+        commits: person.contributions || 0
+      };
+    });
+
+    // 8. Merge /languages bytes with the extension-inferred palette.
+    var langBytes = {};
+    if (langs && typeof langs === 'object' && !langs.__pending) {
+      Object.keys(langs).forEach(function (key) {
+        langBytes[key] = Number(langs[key]) || 0;
+      });
+    }
+    buildings.forEach(function (b) {
+      if (!langBytes[b.language]) {
+        langBytes[b.language] = (langBytes[b.language] || 0) + Math.max(1, b.loc * 35);
+      }
+    });
+    var totalBytes = Object.keys(langBytes).reduce(function (sum, key) {
+      return sum + langBytes[key];
+    }, 0);
+    var languageList = Object.keys(langBytes).map(function (key) {
+      return {
+        name: key,
+        bytes: langBytes[key],
+        color: LANG_COLOR[key] || FALLBACK_LANG_COLOR,
+        percent: totalBytes ? Math.round(langBytes[key] / totalBytes * 1000) / 10 : 0
+      };
+    }).sort(function (a, b) { return b.bytes - a.bytes; });
+
+    // 9. The finished city object — exactly the SPEC's version-1 shape.
+    return {
+      version: 1,
+      generatedAt: generatedAt,
+      repo: {
+        name: repo,
+        path: 'https://github.com/' + owner + '/' + repo,
+        branch: branch,
+        commits: totalCommits,
+        files: allBlobs.length,
+        contributors: (Array.isArray(contributors) ? contributors : []).length,
+        languages: languageList,
+        since: null
+      },
+      meta: {
+        title: repo + ' — a city built from code',
+        subtitle: 'Generated by Gitropolis (browser mode)',
+        backlink: 'https://github.com/Feynman-13/gitropolis'
+      },
+      districts: districts,
+      buildings: buildings,
+      roads: roads,
+      landmarks: landmarks,
+      parks: parks,
+      timeline: timeline
+    };
+  }
+  // ---------------------------------------------------------------------------
+  // Engine integration. The engine is only loaded from city-engine.js; if it is
+  // missing we explain the situation instead of throwing.
+  // ---------------------------------------------------------------------------
+  function clearCity() {
+    if (replayFrame) {
+      cancelAnimationFrame(replayFrame);
+      replayFrame = null;
+    }
+    if (controller && typeof controller.destroy === 'function') {
+      try { controller.destroy(); } catch (e) { /* engine is best-effort */ }
+    }
+    controller = null;
+    while (cityEl.firstChild) cityEl.removeChild(cityEl.firstChild);
+    stage.hidden = true;
+    controls.hidden = true;
+    citySummary.textContent = '';
+  }
+
+  function renderCity(city) {
+    clearCity();
+    if (!window.GitropolisCity || typeof window.GitropolisCity.render !== 'function') {
+      setStatus('The city engine did not load. Keep city-engine.js next to online.html and refresh the page.', 'error');
+      return false;
+    }
+    stage.hidden = false;
+    controls.hidden = false;
+    stageTitle.textContent = city.repo.name + ' · ' + city.repo.branch;
+    citySummary.textContent = city.buildings.length + ' buildings · ' +
+      city.districts.length + ' districts · ' + city.repo.commits + ' weekly commits';
+    try {
+      controller = window.GitropolisCity.render(cityEl, city, {
+        theme: currentTheme,
+        showTraffic: true,
+        initialProgress: 1
+      });
+    } catch (e) {
+      setStatus('The city engine could not draw this repository. Try a smaller one.', 'error');
+      return false;
+    }
+    return true;
+  }
+
+  function replayGrowth() {
+    if (!controller || typeof controller.setProgress !== 'function') {
+      setStatus('Growth replay needs the city engine to be loaded.', 'error');
+      return;
+    }
+    if (replayFrame) cancelAnimationFrame(replayFrame);
+    var start = performance.now();
+    function step(now) {
+      var p = clamp((now - start) / REPLAY_MS, 0, 1);
+      try { controller.setProgress(p); } catch (e) { /* ignore engine hiccups */ }
+      if (p < 1) {
+        replayFrame = requestAnimationFrame(step);
+      } else {
+        replayFrame = null;
+        try { controller.setProgress(1); } catch (e) { /* ignore */ }
+      }
+    }
+    replayFrame = requestAnimationFrame(step);
+  }
+
+  function updateThemeLabel() {
+    themeBtn.textContent = currentTheme === 'night' ? '☀ Day theme' : '☾ Night theme';
+  }
+
+  // ---------------------------------------------------------------------------
+  // Events
+  // ---------------------------------------------------------------------------
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var parsed = parseRepo(input.value);
+    if (!parsed) {
+      setStatus('Enter a public repository as owner/repo (letters, numbers, dots, dashes and underscores).', 'error');
+      input.focus();
+      return;
+    }
+    loadRepo(parsed.owner, parsed.repo);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (chip) {
+    chip.addEventListener('click', function () {
+      input.value = chip.getAttribute('data-repo') || '';
+      if (form.requestSubmit) {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (button) {
+    button.addEventListener('click', function () {
+      copyText(button.getAttribute('data-copy') || '', function (ok) {
+        var old = button.textContent;
+        button.textContent = ok ? 'Copied' : 'Select manually';
+        window.setTimeout(function () { button.textContent = old; }, 1600);
+      });
+    });
+  });
+
+  replayBtn.addEventListener('click', replayGrowth);
+
+  themeBtn.addEventListener('click', function () {
+    currentTheme = currentTheme === 'night' ? 'day' : 'night';
+    updateThemeLabel();
+    if (controller && typeof controller.setTheme === 'function') {
+      try { controller.setTheme(currentTheme); } catch (e) { /* ignore */ }
+    }
+  });
+
+  shareBtn.addEventListener('click', function () {
+    if (!currentRepo) {
+      setStatus('Build a city first, then copy its share link.', 'error');
+      return;
+    }
+    var url = new URL(window.location.href);
+    url.search = '';
+    url.hash = '';
+    url.searchParams.set('repo', currentRepo);
+    copyText(url.toString(), function (ok) {
+      setStatus(ok
+        ? 'Share link copied to clipboard.'
+        : 'Could not copy automatically — copy the URL from your address bar.',
+        ok ? 'ok' : 'error');
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // ?repo=owner/name auto-load
+  // ---------------------------------------------------------------------------
+  updateThemeLabel();
+  var initial = new URLSearchParams(window.location.search).get('repo');
+  if (initial) {
+    var parsedInitial = parseRepo(initial);
+    if (parsedInitial) {
+      input.value = parsedInitial.owner + '/' + parsedInitial.repo;
+      loadRepo(parsedInitial.owner, parsedInitial.repo);
+    } else {
+      setStatus('The ?repo= link is not a valid owner/repo pair.', 'error');
+    }
+  }
+}());
+</script>
+</body>
+</html>

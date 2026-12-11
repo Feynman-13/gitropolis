@@ -1,0 +1,37 @@
+name: Generate demo city
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  city:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate the city with the composite action
+        uses: ./
+        id: city
+        with:
+          repo-path: .
+          output: demo/city.html
+          poster: demo/poster.svg
+          json: demo/stats.json
+
+      - name: Upload generated artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitropolis-demo
+          path: |
+            ${{ steps.city.outputs.report }}
+            ${{ steps.city.outputs.poster }}
+            ${{ steps.city.outputs.json }}
+          if-no-files-found: error

@@ -1,0 +1,39 @@
+{
+  "name": "gitropolis",
+  "version": "1.0.0",
+  "description": "Turn any Git repository into a living isometric city — offline, single-file HTML.",
+  "license": "MIT",
+  "main": "index.js",
+  "bin": {
+    "gitropolis": "bin/gitropolis.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "node bin/gitropolis.js"
+  },
+  "homepage": "https://feynman-13.github.io/gitropolis/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Feynman-13/gitropolis.git"
+  },
+  "keywords": [
+    "git",
+    "visualization",
+    "isometric",
+    "city",
+    "codebase",
+    "offline",
+    "svg",
+    "infographic"
+  ],
+  "files": [
+    "index.js",
+    "lib/",
+    "bin/",
+    "tests/"
+  ],
+  "dependencies": {}
+}

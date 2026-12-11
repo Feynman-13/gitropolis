@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Gitropolis</title>
+  <desc id="logoDesc">An isometric city block at night: neon cyan, amber and magenta towers on a deep indigo base.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141b3d"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </linearGradient>
+    <linearGradient id="roofCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9f7ff"/>
+      <stop offset="1" stop-color="#38e8ff"/>
+    </linearGradient>
+    <linearGradient id="roofAmber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe6ad"/>
+      <stop offset="1" stop-color="#ffcc66"/>
+    </linearGradient>
+    <linearGradient id="roofMag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3e0"/>
+      <stop offset="1" stop-color="#ff6ec7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- night-sky tile -->
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#sky)" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="14" cy="14" r="1.4" fill="#38e8ff" opacity="0.8"/>
+  <circle cx="49" cy="12" r="1.1" fill="#ffcc66" opacity="0.9"/>
+  <circle cx="54" cy="22" r="1" fill="#ff6ec7" opacity="0.8"/>
+  <circle cx="10" cy="27" r="1" fill="#a9f7ff" opacity="0.6"/>
+
+  <!-- city platform -->
+  <path d="M32 30 L58 43 L32 56 L6 43 Z" fill="#111a3a" stroke="#38e8ff" stroke-opacity="0.18" stroke-width="5"/>
+  <path d="M32 30 L58 43 L32 56 L6 43 Z" fill="none" stroke="#38e8ff" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- back tower: amber (tallest) -->
+  <g>
+    <path d="M24 12 L34 17 L44 12 L34 7 Z" fill="url(#roofAmber)"/>
+    <path d="M24 12 L34 17 L34 43 L24 38 Z" fill="#c99438"/>
+    <path d="M34 17 L44 12 L44 38 L34 43 Z" fill="#e0ae4d"/>
+    <g fill="#fff3d0" opacity="0.85">
+      <rect x="26.5" y="19" width="2" height="3"/>
+      <rect x="30" y="21" width="2" height="3"/>
+      <rect x="26.5" y="26" width="2" height="3"/>
+      <rect x="30" y="28" width="2" height="3"/>
+    </g>
+    <g fill="#ffecbf" opacity="0.85">
+      <rect x="36" y="21" width="2" height="3"/>
+      <rect x="40" y="19" width="2" height="3"/>
+      <rect x="36" y="28" width="2" height="3"/>
+      <rect x="40" y="26" width="2" height="3"/>
+    </g>
+  </g>
+
+  <!-- left tower: cyan -->
+  <g>
+    <path d="M12 26 L22 31 L32 26 L22 21 Z" fill="url(#roofCyan)"/>
+    <path d="M12 26 L22 31 L22 47 L12 42 Z" fill="#1b93aa"/>
+    <path d="M22 31 L32 26 L32 42 L22 47 Z" fill="#2bb9d2"/>
+    <g fill="#e6ffff" opacity="0.9">
+      <rect x="14.5" y="32" width="2" height="3"/>
+      <rect x="18" y="34" width="2" height="3"/>
+      <rect x="14.5" y="38" width="2" height="3"/>
+    </g>
+    <g fill="#d6fbff" opacity="0.9">
+      <rect x="24" y="34" width="2" height="3"/>
+      <rect x="28" y="32" width="2" height="3"/>
+      <rect x="24" y="40" width="2" height="3"/>
+    </g>
+  </g>
+
+  <!-- right tower: magenta -->
+  <g>
+    <path d="M34 32 L44 37 L54 32 L44 27 Z" fill="url(#roofMag)"/>
+    <path d="M34 32 L44 37 L44 49 L34 44 Z" fill="#c23f90"/>
+    <path d="M44 37 L54 32 L54 44 L44 49 Z" fill="#e85bac"/>
+    <g fill="#ffe3f4" opacity="0.9">
+      <rect x="36.5" y="38" width="2" height="3"/>
+      <rect x="40" y="40" width="2" height="3"/>
+      <rect x="46" y="40" width="2" height="3"/>
+      <rect x="49.5" y="38" width="2" height="3"/>
+    </g>
+  </g>
+</svg>
