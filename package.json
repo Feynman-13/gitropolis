@@ -11,7 +11,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/cli.test.js tests/git.test.js tests/layout.test.js tests/poster.test.js tests/render.test.js",
     "start": "node bin/gitropolis.js"
   },
   "homepage": "https://feynman-13.github.io/gitropolis/",

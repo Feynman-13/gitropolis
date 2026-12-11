@@ -27,7 +27,7 @@ jobs:
           node-version: ${{ matrix.node }}
 
       - name: Run tests
-        run: node --test tests/
+        run: node --test tests/cli.test.js tests/git.test.js tests/layout.test.js tests/poster.test.js tests/render.test.js
 
       - name: Smoke test — generate a city for this repository
         run: |
