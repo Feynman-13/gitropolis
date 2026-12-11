@@ -1,7 +1,7 @@
-{
+﻿{
   "name": "gitropolis",
-  "version": "1.1.0",
-  "description": "Turn any Git repository into a living isometric city — offline, single-file HTML.",
+  "version": "1.2.0",
+  "description": "Turn any Git repository into a living isometric city 鈥?offline, single-file HTML.",
   "license": "MIT",
   "main": "index.js",
   "bin": {
@@ -37,3 +37,4 @@
   ],
   "dependencies": {}
 }
+

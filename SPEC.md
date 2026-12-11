@@ -104,7 +104,8 @@ window.GitropolisCity = {
 initialProgress: 1, compact: false }`.
 
 `controller` methods: `setProgress(p)`, `setTheme(theme)`, `search(query)`,
-`focusDistrict(id)`, `startTour()`, `stopTour()`, `getCanvas()`, `destroy()`.
+`focusDistrict(id)`, `startTour()`, `stopTour()`, `recordTour()`, `getCanvas()`,
+`destroy()`.
 
 Requirements:
 - Pure vanilla JS, no external libraries, no network calls.

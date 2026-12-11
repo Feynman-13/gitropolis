@@ -1,31 +1,31 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T17:22:50.838Z",
+  "generatedAt": "2026-12-11T17:28:09.324Z",
   "repo": {
     "name": "gitropolis",
     "path": "D:\\做梦\\gitropolis",
     "branch": "main",
-    "commits": 6,
+    "commits": 7,
     "files": 53,
     "contributors": 1,
     "languages": [
       {
         "name": "JavaScript",
-        "bytes": 3391,
+        "bytes": 3394,
         "color": "#f1e05a",
         "percent": 37
       },
       {
         "name": "JSON",
-        "bytes": 2388,
+        "bytes": 2395,
         "color": "#a3b1c6",
-        "percent": 26
+        "percent": 26.1
       },
       {
         "name": "HTML",
-        "bytes": 1211,
+        "bytes": 1202,
         "color": "#e34c26",
-        "percent": 13.2
+        "percent": 13.1
       },
       {
         "name": "XML",
@@ -35,9 +35,9 @@
       },
       {
         "name": "Markdown",
-        "bytes": 930,
+        "bytes": 935,
         "color": "#8b93ff",
-        "percent": 10.1
+        "percent": 10.2
       },
       {
         "name": "YAML",
@@ -58,7 +58,7 @@
         "percent": 0.2
       }
     ],
-    "since": "2026-12-12T01:22:50+08:00"
+    "since": "2026-12-12T01:22:51+08:00"
   },
   "meta": {
     "title": "gitropolis — a city built from code",
@@ -75,8 +75,8 @@
       "w": 9,
       "h": 7,
       "fileCount": 17,
-      "loc": 5136,
-      "commitCount": 1,
+      "loc": 5134,
+      "commitCount": 2,
       "color": "#4f7cff"
     },
     {
@@ -101,7 +101,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 5,
-      "loc": 1962,
+      "loc": 1963,
       "commitCount": 0,
       "color": "#ff6b9d"
     },
@@ -140,7 +140,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 2,
-      "loc": 261,
+      "loc": 262,
       "commitCount": 0,
       "color": "#5bc0eb"
     },
@@ -179,7 +179,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 45,
+      "loc": 48,
       "commitCount": 2,
       "color": "#c77dff"
     },
@@ -270,7 +270,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 39,
+      "loc": 40,
       "commitCount": 0,
       "color": "#d18cff"
     },
@@ -283,7 +283,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 249,
+      "loc": 250,
       "commitCount": 0,
       "color": "#4f7cff"
     },
@@ -309,7 +309,7 @@
       "w": 6,
       "h": 5,
       "fileCount": 1,
-      "loc": 154,
+      "loc": 155,
       "commitCount": 0,
       "color": "#ff6b9d"
     }
@@ -327,7 +327,7 @@
       "height": 54,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 626,
+      "loc": 627,
       "commits": 1,
       "lastCommit": {
         "hash": "78f788f60b734be91ad817e3b574163bb1ca13d1",
@@ -378,7 +378,7 @@
       "y": 2,
       "w": 1,
       "d": 1,
-      "height": 44,
+      "height": 43,
       "color": "#f1e05a",
       "language": "JavaScript",
       "loc": 507,
@@ -705,7 +705,7 @@
       "height": 8,
       "color": "#f1e05a",
       "language": "JavaScript",
-      "loc": 60,
+      "loc": 61,
       "commits": 3,
       "lastCommit": {
         "hash": "8c5c3d7c85abad3ef996e4d83e92e479f8d1c7e5",
@@ -813,7 +813,7 @@
       "height": 8,
       "color": "#a3b1c6",
       "language": "JSON",
-      "loc": 39,
+      "loc": 40,
       "commits": 3,
       "lastCommit": {
         "hash": "8c5c3d7c85abad3ef996e4d83e92e479f8d1c7e5",
@@ -836,7 +836,7 @@
       "x2": 9,
       "y2": 0,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 9,
@@ -844,7 +844,7 @@
       "x2": 9,
       "y2": 7,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 9,
@@ -852,7 +852,7 @@
       "x2": 0,
       "y2": 7,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 0,
@@ -860,7 +860,7 @@
       "x2": 0,
       "y2": 0,
       "width": 2,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 12,
@@ -1444,7 +1444,7 @@
       "x2": 12,
       "y2": 3,
       "width": 3,
-      "traffic": 0.5
+      "traffic": 1
     },
     {
       "x1": 4,
@@ -1452,7 +1452,7 @@
       "x2": 4,
       "y2": 10,
       "width": 3,
-      "traffic": 0.5
+      "traffic": 1
     }
   ],
   "landmarks": [
@@ -1463,7 +1463,7 @@
       "y": 3,
       "height": 63,
       "color": "#ff8bd1",
-      "commits": 12
+      "commits": 14
     }
   ],
   "parks": [
@@ -1588,6 +1588,15 @@
       "message": "chore: release 1.1.0",
       "filesChanged": 3,
       "districtId": "CHANGELOG.md"
+    },
+    {
+      "index": 6,
+      "hash": "4e61f58022701926aa9b53554f4df6d9050e4a9b",
+      "date": "2026-12-12T01:22:51+08:00",
+      "author": "Feynman-13",
+      "message": "docs: refresh self city for 1.1.0",
+      "filesChanged": 3,
+      "districtId": "docs"
     }
   ]
 }

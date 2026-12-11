@@ -1,10 +1,10 @@
-'use strict';
+﻿'use strict';
 
 /** Gitropolis CLI help text and tiny terminal formatting helpers. */
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
-const HELP_TEXT = `Gitropolis ${VERSION} — Your codebase is a city. Explore it.
+const HELP_TEXT = `Gitropolis ${VERSION} 鈥?Your codebase is a city. Explore it.
 
 Usage:
   gitropolis [repo] -o city.html [options]
@@ -58,3 +58,4 @@ function printVersion(stream = process.stdout) {
 }
 
 module.exports = { VERSION, HELP_TEXT, colors, printHelp, printVersion };
+

@@ -87,7 +87,8 @@ small toolbar:
 - a **theme toggle** (day/night),
 - a **traffic toggle** for the animated commute dots,
 - a **time slider** from 0–100% that rebuilds the city as it grew,
-- an **auto tour** button that flies through the districts,
+- an **auto tour** button that flies through the districts, plus **Record** to
+  save an 8-second WebM of the tour,
 - a **search** box that finds a file or district, and
 - a **fit city** button that frames the whole map.
 

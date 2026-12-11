@@ -104,21 +104,21 @@
 <rect x="235.8" y="344" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
 <rect x="254.4" y="344" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
 <rect x="254.4" y="374" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="287.1" y="176" width="51.3" height="294" fill="#f1e05a" stroke="rgb(133,123,50)" stroke-width="1.5"/>
-<polygon points="287.1,176 295.1,167 346.3,167 338.3,176" fill="rgb(244,231,126)" opacity="0.92"/>
-<rect x="293.1" y="190" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="190" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="220" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="220" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="250" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="280" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="280" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="310" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="340" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="340" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="370" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="311.7" y="370" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
-<rect x="293.1" y="400" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="287.1" y="181" width="51.3" height="289" fill="#f1e05a" stroke="rgb(133,123,50)" stroke-width="1.5"/>
+<polygon points="287.1,181 295.1,172 346.3,172 338.3,181" fill="rgb(244,231,126)" opacity="0.92"/>
+<rect x="293.1" y="195" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="195" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="225" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="225" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="255" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="285" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="285" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="315" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="345" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="345" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="375" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="311.7" y="375" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
+<rect x="293.1" y="405" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
 <rect x="344.3" y="337" width="51.3" height="133" fill="#f1e05a" stroke="rgb(133,123,50)" stroke-width="1.5"/>
 <polygon points="344.3,337 352.3,328 403.6,328 395.6,337" fill="rgb(244,231,126)" opacity="0.92"/>
 <rect x="368.9" y="351" width="5" height="8" fill="#ffd77a" opacity="0.78"/>
@@ -213,7 +213,7 @@
 <text x="56" y="76" fill="#e6efff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="44" font-weight="700">gitropolis</text>
 <text x="56" y="108" fill="#9fb6dd" font-family="ui-sans-serif,system-ui,sans-serif" font-size="17">gitropolis — a city built from code</text>
 <rect x="56" y="126" width="111" height="30" rx="15" fill="#22345a" opacity="0.82"/>
-<text x="71" y="146" fill="#dbe7ff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">6 commits</text>
+<text x="71" y="146" fill="#dbe7ff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">7 commits</text>
 <rect x="179" y="126" width="102" height="30" rx="15" fill="#22345a" opacity="0.82"/>
 <text x="194" y="146" fill="#dbe7ff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14">53 files</text>
 <rect x="293" y="126" width="156" height="30" rx="15" fill="#22345a" opacity="0.82"/>
